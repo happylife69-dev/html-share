@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사랑하시기 때문에 · 히브리서 12:3-13 복습</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#f5f5f7; --bg2:#ffffff; --card:#ffffff; --text:#1d1d1f; --sub:#6e6e73; --line:rgba(0,0,0,.08);
+  --accent:#0071e3; --accent-soft:rgba(0,113,227,.10); --ok:#30a14e; --ok-soft:rgba(48,209,88,.14);
+  --no:#e5484d; --no-soft:rgba(255,69,58,.12); --nav:rgba(251,251,253,.72);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
+  --c1:#0071e3; --c2:#bf5af2; --c3:#ff9f0a; --c4:#30b955;
+  --r:22px;
+}
+:root[data-theme="dark"]{
+  --bg:#000; --bg2:#0b0b0d; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989d; --line:rgba(255,255,255,.12);
+  --accent:#2997ff; --accent-soft:rgba(41,151,255,.16); --ok:#32d74b; --ok-soft:rgba(50,215,75,.16);
+  --no:#ff6961; --no-soft:rgba(255,69,58,.18); --nav:rgba(22,22,23,.72);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+  --c1:#2997ff; --c2:#d68cff; --c3:#ffb340; --c4:#4cd964;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --bg2:#0b0b0d; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989d; --line:rgba(255,255,255,.12);
+    --accent:#2997ff; --accent-soft:rgba(41,151,255,.16); --ok:#32d74b; --ok-soft:rgba(50,215,75,.16);
+    --no:#ff6961; --no-soft:rgba(255,69,58,.18); --nav:rgba(22,22,23,.72);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+    --c1:#2997ff; --c2:#d68cff; --c3:#ffb340; --c4:#4cd964;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  line-height:1.6;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .in{max-width:980px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;gap:18px}
+nav .brand{font-weight:600;font-size:15px;white-space:nowrap}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--sub);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:980px;white-space:nowrap;transition:.2s}
+nav .links a:hover,nav .links a.on{color:var(--text);background:var(--accent-soft)}
+.ring{position:relative;width:34px;height:34px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.5}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:600}
+.tbtn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--sub);font-size:15px;flex:none}
+.tbtn:hover{background:var(--accent-soft);color:var(--text)}
+@media(max-width:700px){nav .brand{display:none}nav .links{margin-left:0}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;text-align:center;padding:110px 0 90px}
+.hero::before,.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);opacity:.38;z-index:0;animation:float 14s ease-in-out infinite}
+.hero::before{background:var(--c1);top:-220px;left:-120px}
+.hero::after{background:var(--c2);bottom:-260px;right:-120px;animation-delay:-7s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin:0 0 14px}
+h1{font-size:clamp(44px,9vw,92px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 0 18px;
+  background:linear-gradient(120deg,var(--text) 30%,var(--accent) 70%,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(18px,2.6vw,25px);color:var(--sub);max-width:640px;margin:0 auto 34px;line-height:1.45}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);box-shadow:var(--shadow);border-radius:980px;padding:10px 20px;font-size:15px;font-weight:500}
+.cta{display:inline-block;margin-top:26px;background:var(--accent);color:#fff;text-decoration:none;font-size:17px;padding:12px 26px;border-radius:980px;transition:.25s}
+.cta:hover{transform:scale(1.04);filter:brightness(1.08)}
+.scrollhint{margin-top:50px;color:var(--sub);font-size:13px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* SECTIONS */
+section{padding:84px 0}
+section.alt{background:var(--bg2)}
+.sec-head{text-align:center;margin-bottom:46px}
+.sec-head .eyebrow{margin-bottom:8px}
+h2{font-size:clamp(32px,5.5vw,56px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:0 0 12px}
+.sec-head p{color:var(--sub);font-size:clamp(16px,2vw,21px);margin:0 auto;max-width:600px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}html{scroll-behavior:auto}}
+
+/* OVERVIEW */
+.points{display:grid;gap:14px}
+.pt{overflow:hidden}
+.pt>button{width:100%;display:flex;align-items:center;gap:18px;padding:22px 24px;text-align:left}
+.num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.pt h3{margin:0;font-size:clamp(19px,2.6vw,25px);letter-spacing:-.02em;line-height:1.25}
+.pt .vr{font-size:14px;color:var(--sub);margin-top:2px}
+.chev{margin-left:auto;flex:none;color:var(--sub);transition:transform .4s cubic-bezier(.2,.8,.2,1);font-size:20px}
+.pt.open .chev{transform:rotate(180deg)}
+.pt .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.pt.open .body{grid-template-rows:1fr}
+.pt .body>div{overflow:hidden}
+.pt .inner{padding:0 24px 26px 88px}
+.pt ul{margin:0 0 16px;padding-left:18px;color:var(--text)}
+.pt li{margin:7px 0}
+.pt .key{background:var(--accent-soft);border-radius:14px;padding:14px 18px;font-weight:600}
+@media(max-width:600px){.pt .inner{padding:0 20px 24px}}
+
+/* VERSE EXPLORER */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.chip{padding:9px 18px;border-radius:980px;background:var(--card);box-shadow:var(--shadow);font-size:15px;font-weight:500;transition:.25s;border:2px solid transparent}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--text);color:var(--bg)}
+.vpanel{padding:34px clamp(22px,4vw,48px);min-height:300px;transition:opacity .25s,transform .25s}
+.vpanel.swap{opacity:0;transform:translateY(8px)}
+.tag{display:inline-block;color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:980px;margin-bottom:16px}
+.vtext{font-size:clamp(22px,3.4vw,32px);line-height:1.45;font-weight:600;letter-spacing:-.025em;margin:0 0 6px}
+.vref{color:var(--sub);font-size:14px;margin-bottom:22px}
+.vnote{border-top:1px solid var(--line);padding-top:18px;color:var(--text);font-size:17px}
+.vnote small{display:block;color:var(--sub);font-size:12px;font-weight:600;margin-bottom:4px;letter-spacing:.04em}
+.vnav{display:flex;justify-content:space-between;margin-top:22px}
+.vnav button{padding:9px 20px;border-radius:980px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15px}
+.vnav button:disabled{opacity:.3;cursor:default}
+
+/* GAMES */
+.gcard{padding:clamp(22px,4vw,40px)}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.row-head h3{margin:0;font-size:19px}
+.btn{padding:10px 22px;border-radius:980px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:scale(1.03)}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+
+/* fill */
+.fq{padding:22px 0;border-bottom:1px solid var(--line)}
+.fq:last-of-type{border-bottom:0}
+.fq .ref{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:8px}
+.fq .txt{font-size:clamp(18px,2.4vw,22px);line-height:2.1;font-weight:500}
+.blank{display:inline-block;min-width:78px;text-align:center;padding:0 12px;margin:0 3px;border-bottom:2.5px solid var(--accent);background:var(--accent-soft);border-radius:10px 10px 4px 4px;color:var(--accent);font-weight:700;transition:.25s;cursor:pointer}
+.blank:empty::before{content:"\00a0"}
+.blank.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.blank.no{border-color:var(--no);background:var(--no-soft);color:var(--no);animation:shake .4s}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bank button{padding:7px 16px;border-radius:980px;background:var(--bg);border:1px solid var(--line);font-size:15px;transition:.2s}
+.bank button:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow)}
+.bank button:disabled{opacity:.25;cursor:default}
+.fq .acts{margin-top:14px;display:flex;gap:10px;align-items:center}
+.fmsg{font-size:14px;font-weight:600}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* quiz */
+.qbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:26px}
+.qbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.qmeta{color:var(--sub);font-size:14px;font-weight:600;margin-bottom:8px}
+.qq{font-size:clamp(21px,3vw,28px);line-height:1.35;letter-spacing:-.025em;font-weight:700;margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:16px 20px;border-radius:16px;background:var(--bg);border:2px solid transparent;font-size:17px;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.no{background:var(--no-soft);border-color:var(--no);color:var(--no);animation:shake .4s}
+.opt.dim{opacity:.45}
+.expl{margin-top:18px;padding:16px 20px;border-radius:16px;background:var(--accent-soft);font-size:16px;animation:fadeUp .4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.qfoot{margin-top:20px;text-align:right;min-height:44px}
+.result{text-align:center;padding:20px 0}
+.result .big{font-size:clamp(64px,14vw,120px);font-weight:700;letter-spacing:-.04em;line-height:1;background:linear-gradient(120deg,var(--accent),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result p{font-size:19px;color:var(--sub);margin:12px 0 24px}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi{padding:15px 16px;border-radius:16px;background:var(--bg);border:2px solid transparent;text-align:left;font-size:16px;line-height:1.4;transition:.2s;min-height:58px}
+.mi:hover:not(:disabled){border-color:var(--accent)}
+.mi.sel{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.02)}
+.mi.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default;font-weight:600}
+.mi.bad{animation:shake .4s;border-color:var(--no);background:var(--no-soft)}
+.mstat{color:var(--sub);font-size:14px;font-weight:600}
+@media(max-width:520px){.mgrid{gap:10px}.mi{font-size:14px;padding:12px}}
+
+/* order */
+.slots{display:grid;gap:10px;margin-bottom:22px}
+.slot{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;border:2px dashed var(--line);min-height:62px;color:var(--sub);transition:.35s}
+.slot .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.slot.fill{border:2px solid var(--ok);background:var(--ok-soft);color:var(--text);font-weight:600;animation:fadeUp .4s}
+.slot.fill .n{background:var(--ok);color:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:10px}
+.pool button{padding:13px 20px;border-radius:16px;background:var(--bg);border:2px solid transparent;font-size:16px;transition:.2s}
+.pool button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.pool button:disabled{opacity:0;pointer-events:none;transform:scale(.6)}
+.pool button.bad{animation:shake .4s;border-color:var(--no);background:var(--no-soft)}
+
+/* apply */
+.apply{display:grid;gap:14px}
+.ap{padding:24px 28px;display:flex;gap:18px;align-items:flex-start}
+.ap .num{margin-top:2px}
+.ap h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+.ap p{margin:0;color:var(--sub);font-size:16px}
+.check{display:grid;gap:10px;margin-top:6px}
+.ck{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--bg);text-align:left;font-size:17px;transition:.25s;width:100%}
+.ck .box{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--sub);display:grid;place-items:center;transition:.25s;color:transparent;font-size:15px;font-weight:700}
+.ck.on{background:var(--ok-soft)}
+.ck.on .box{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.1)}
+.quote{margin-top:40px;text-align:center;padding:44px clamp(22px,5vw,60px)}
+.quote p{font-size:clamp(21px,3.2vw,30px);line-height:1.5;font-weight:600;letter-spacing:-.025em;margin:0}
+.quote small{display:block;margin-top:18px;color:var(--sub);font-size:13px}
+
+footer{padding:50px 0 70px;text-align:center;color:var(--sub);font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px 22px;border-radius:980px;font-weight:600;font-size:15px;z-index:99;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <span class="brand">히브리서 복습</span>
+    <div class="links" id="links">
+      <a href="#overview">한눈에</a>
+      <a href="#verses">본문</a>
+      <a href="#fill">빈칸</a>
+      <a href="#quiz">퀴즈</a>
+      <a href="#match">짝짓기</a>
+      <a href="#order">순서</a>
+      <a href="#apply">적용</a>
+    </div>
+    <div class="ring" title="완료한 활동"><svg width="34" height="34" viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="15"/><circle class="fg" id="fg" cx="17" cy="17" r="15"/></svg><b id="ringTxt">0/4</b></div>
+    <button class="tbtn" id="theme" aria-label="화면 모드 바꾸기">◐</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow reveal">히브리서 강해 (51)</p>
+    <h1 class="reveal">사랑하시기<br>때문에</h1>
+    <p class="lead reveal">믿음의 경주 가운데 만나는 고난,<br>우리는 그것을 어떻게 이해해야 할까요?</p>
+    <div class="reveal"><span class="pill">📖 히브리서 12장 3–13절</span></div>
+    <div class="reveal"><a class="cta" href="#overview">복습 시작하기</a></div>
+    <div class="scrollhint">↓ 스크롤</div>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section id="overview" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">01 · 한눈에 보기</p>
+      <h2>네 가지 포인트</h2>
+      <p>카드를 눌러 펼쳐 보세요.</p>
+    </div>
+    <div class="points" id="points"></div>
+  </div>
+</section>
+
+<!-- VERSES -->
+<section id="verses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">02 · 본문 따라 읽기</p>
+      <h2>절별로 살펴보기</h2>
+      <p>절 번호를 누르면 본문과 설교 속 해설이 나옵니다.</p>
+    </div>
+    <div class="reveal">
+      <div class="chips" id="vchips"></div>
+      <div class="card vpanel" id="vpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILL -->
+<section id="fill" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">03 · 빈칸 채우기</p>
+      <h2>말씀을 떠올려요</h2>
+      <p>아래 단어를 눌러 빈칸에 채우세요. 채운 칸을 누르면 비워집니다.</p>
+    </div>
+    <div class="card gcard reveal" id="fillBox"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">04 · 퀴즈</p>
+      <h2>얼마나 기억나나요?</h2>
+      <p>열 문제. 보기를 고르면 바로 해설이 나옵니다.</p>
+    </div>
+    <div class="card gcard reveal" id="quizBox" style="max-width:720px;margin:0 auto"></div>
+  </div>
+</section>
+
+<!-- MATCH -->
+<section id="match" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">05 · 짝짓기</p>
+      <h2>용어와 뜻을 연결해요</h2>
+      <p>왼쪽을 누르고, 어울리는 오른쪽을 누르세요.</p>
+    </div>
+    <div class="card gcard reveal" style="max-width:820px;margin:0 auto">
+      <div class="row-head"><span class="mstat" id="mstat">0 / 6 완료 · 실수 0회</span><button class="btn ghost" id="mreset">다시 하기</button></div>
+      <div class="mgrid" id="mgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">06 · 순서 맞추기</p>
+      <h2>설교의 흐름</h2>
+      <p>섞여 있는 네 포인트를 설교 순서대로 눌러 보세요.</p>
+    </div>
+    <div class="card gcard reveal" style="max-width:760px;margin:0 auto">
+      <div class="slots" id="slots"></div>
+      <div class="pool" id="pool"></div>
+      <div class="row-head" style="margin:20px 0 0"><span class="mstat" id="ostat"></span><button class="btn ghost" id="oreset">다시 하기</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">07 · 적용과 묵상</p>
+      <h2>이번 한 주간</h2>
+      <p>설교의 마지막 세 가지 권면입니다.</p>
+    </div>
+    <div class="apply" id="applyList"></div>
+
+    <div class="sec-head reveal" style="margin-top:70px">
+      <h2 style="font-size:clamp(26px,4vw,38px)">이번 주 나의 다짐</h2>
+      <p>눌러서 체크해 두세요. 이 기기에 저장됩니다.</p>
+    </div>
+    <div class="card gcard reveal" style="max-width:700px;margin:0 auto"><div class="check" id="checks"></div></div>
+
+    <div class="card quote reveal">
+      <p>“하나님께서 우리를 사랑하신다는 것은 우리에게 아무런 고난도 허락하지 않으신다는 뜻이 아닙니다. 오히려 어떤 고난 가운데서도 우리를 버리지 않으시고, 우리를 거룩하게 하시며, 마침내 구원의 완성에 이르게 하신다는 뜻입니다.”</p>
+      <small>설교 마무리 중에서</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">히브리서 강해(51) · 「사랑하시기 때문에」 복습 자료<br>성경 구절과 따옴표 문장은 설교 원고 그대로이고, 요약·퀴즈·다짐 문구는 복습용으로 새로 썼습니다.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+
+/* ===== 진행도 링 / 토스트 / 테마 ===== */
+const doneSet=new Set(), TOTAL=4;
+function updateRing(){
+  $('#fg').style.strokeDashoffset=94.25*(1-doneSet.size/TOTAL);
+  $('#ringTxt').textContent=doneSet.size+'/'+TOTAL;
+}
+let tt;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+function done(key,msg){
+  if(doneSet.has(key))return;
+  doneSet.add(key);updateRing();
+  toast(doneSet.size===TOTAL?'🎉 네 가지 활동을 모두 마쳤어요!':'✓ '+msg);
+}
+$('#theme').onclick=()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+};
+
+/* ===== 스크롤 등장 / 네비 하이라이트 ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(e=>io.observe(e));
+const secs=$$('section[id]'), navA=$$('#links a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>so.observe(s));
+
+/* ===== 01 네 가지 포인트 ===== */
+const POINTS=[
+ {t:'고난을 만나면 먼저 예수님을 생각하라',v:'히브리서 12:3-4',
+  li:['‘생각하라’는 “깊이 생각하다, 충분히 숙고하다”라는 뜻입니다. 예수님이 어떤 고난을 받으셨고, 그 의미가 무엇이며, 어떻게 견디셨는지를 깊이 생각하라는 것입니다.',
+      '죄 없으신 예수님은 비난과 조롱을 받으시고, 제자들에게 배신당하고, 버림받으시고, 십자가에서 죽으셨습니다. 우리를 구원하시기 위해서였습니다.',
+      '4절은 순교하라는 요구가 아닙니다. 피 흘리기까지 우리를 위해 싸우신 예수님을 기억하며 믿음을 포기하지 말라는 권면입니다.'],
+  key:'십자가는 하나님께서 우리를 사랑하신 가장 확실한 증거입니다.'},
+ {t:'하나님의 징계는 자녀를 향한 사랑의 표현',v:'히브리서 12:5-8',
+  li:['징계(헬라어 ‘파이데이아’)는 자녀를 양육하고 교육하고 훈련하는 것입니다. 궁극적인 목적은 벌 자체가 아니라 자녀를 바르게 성장시키는 데 있습니다.',
+      '잘못된 태도 두 가지: 징계를 경히 여기는 것, 징계 때문에 낙심하는 것.',
+      '징계가 없으면 사생자요 친아들이 아닙니다. 징계는 오히려 자녀라는 증거입니다.'],
+  key:'징계를 받는다고 하나님께서 나를 버리신 것이 아닙니다. 아버지의 훈련입니다.'},
+ {t:'하나님의 징계에는 분명한 목적이 있다',v:'히브리서 12:9-11',
+  li:['육신의 아버지는 완전하지 않아 자기 뜻대로 징계하지만, 하나님은 완전하셔서 우리의 유익을 위해 징계하십니다.',
+      '하나님이 주시려는 가장 근본적인 유익은 우리를 거룩하게 하시는 것, 곧 예수 그리스도를 닮게 하시는 것(성화)입니다.',
+      '징계는 당시에는 슬퍼 보입니다. 그러나 ‘후에’ 의와 평강의 열매를 맺게 하십니다.'],
+  key:'지금은 슬프지만, 하나님은 “그 후에” 열매를 맺게 하십니다.'},
+ {t:'징계를 받아들이고 다시 일어나 경주를 계속하라',v:'히브리서 12:12-13',
+  li:['지친 손과 연약한 무릎을 일으켜 세우라는 말씀은 이사야 35장 3-4절을 떠올리게 합니다.',
+      '다시 일어날 수 있는 근거는 우리 자신이 아니라 우리를 구원하신 하나님께 있습니다.',
+      '13절은 공동체를 향한 권면이기도 합니다. 믿음의 경주는 경쟁이 아니라 함께 달려가는 경주입니다.'],
+  key:'다시 일어나십시오. 그리고 지쳐 있는 성도들의 손도 붙들어 주십시오.'}
+];
+const pbox=$('#points');
+POINTS.forEach((p,i)=>{
+  const c=el('div','card pt reveal');
+  c.innerHTML=`<button aria-expanded="false"><span class="num" style="background:${COLORS[i]}">${i+1}</span>
+    <span><h3>${p.t}</h3><div class="vr">${p.v}</div></span><span class="chev">⌄</span></button>
+    <div class="body"><div><div class="inner"><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="key">${p.key}</div></div></div></div>`;
+  c.querySelector('button').onclick=e=>{
+    const open=!c.classList.contains('open');
+    c.classList.toggle('open',open);e.currentTarget.setAttribute('aria-expanded',open);
+  };
+  pbox.appendChild(c);io.observe(c);
+});
+
+/* ===== 02 본문 탐색기 ===== */
+const V=[
+ [3,0,'너희가 피곤하여 낙심하지 않기 위하여 죄인들이 이같이 자기에게 거역한 일을 참으신 이를 생각하라','낙심하지 않으려면 예수님을 “깊이 생각하라”고 합니다. 믿음의 경주에는 피곤하고 낙심될 때가 있고, 5절 이하에서 이것을 하나님의 징계로 표현합니다.'],
+ [4,0,'너희가 죄와 싸우되 아직 피 흘리기까지는 대항하지 아니하고','고난이 아무것도 아니라는 뜻이 아니라, 아직 목숨을 걸어야 하는 자리까지는 가지 않았다는 뜻입니다. 그 길을 끝까지 가신 분이 예수님입니다. 너희도 순교하라는 요구가 아닙니다.'],
+ [5,1,'또 아들들에게 권하는 것 같이 너희에게 권면하신 말씀도 잊었도다 일렀으되 내 아들아 주의 징계하심을 경히 여기지 말며 그에게 꾸지람을 받을 때에 낙심하지 말라','잘못된 태도 두 가지가 나옵니다. ① 징계를 경히 여겨 자기 삶을 돌아보지 않는 것, ② 징계 때문에 낙심하여 하나님이 나를 버리셨다고 생각하고 경주를 포기하려는 것.'],
+ [6,1,'주께서 그 사랑하시는 자를 징계하시고 그가 받아들이시는 아들마다 채찍질하심이라','하나님께서 징계하시는 이유는 사랑하시기 때문입니다. 두 가지 태도가 모두 잘못된 까닭이 여기에 있습니다.'],
+ [7,1,'너희가 참음은 징계를 받기 위함이라 하나님이 아들과 같이 너희를 대우하시나니 어찌 아버지가 징계하지 않는 아들이 있으리요','부모가 자녀를 훈련하는 이유는 미워해서가 아니라 사랑하기 때문입니다. 잘못된 길로 가는데 내버려 두는 것은 참된 사랑이 아닙니다.'],
+ [8,1,'징계는 다 받는 것이거늘 너희에게 없으면 사생자요 친아들이 아니니라','하나님의 자녀라면 징계를 받는 것은 당연합니다. 징계가 없으면 아들이 아닙니다.'],
+ [9,2,'또 우리 육신의 아버지가 우리를 징계하여도 공경하였거든 하물며 모든 영의 아버지께 더욱 복종하며 살려 하지 않겠느냐','육신의 아버지와 하나님 아버지를 비교합니다. 하물며 영의 아버지께 더욱 복종해야 하지 않겠느냐는 것입니다.'],
+ [10,2,'그들은 잠시 자기의 뜻대로 우리를 징계하였거니와 오직 하나님은 우리의 유익을 위하여 그의 거룩하심에 참여하게 하시느니라','육신의 부모는 완전하지 않아 자기 뜻대로 징계하지만, 하나님은 우리보다 우리를 더 잘 아시는 완전하신 분입니다. 그분이 주시려는 근본적인 유익은 우리를 거룩하게 하시는 것입니다.'],
+ [11,2,'무릇 징계가 당시에는 즐거워 보이지 않고 슬퍼 보이나 후에 그로 말미암아 연단 받은 자들은 의와 평강의 열매를 맺느니라','성경은 징계가 즐겁다고 하지 않습니다. 고난은 고난이고 아픈 것은 아픈 것입니다. 그러나 중요한 단어는 “후에”입니다. 그 열매가 언제 나타날지는 알지 못하지만, 하나님은 자기 백성을 거룩하게 하시는 일을 포기하지 않으십니다.'],
+ [12,3,'그러므로 피곤한 손과 연약한 무릎을 일으켜 세우고','손에 힘이 빠지고 무릎이 연약해져 더 달릴 힘이 없다고 생각하는 사람들에게 “다시 일어나라”고 말씀합니다. 이사야 35장 3-4절이 배경입니다.'],
+ [13,3,'너희 발을 위하여 곧은 길을 만들어 저는 다리로 하여금 어그러지지 않고 고침을 받게 하라','나 혼자 일어나는 것이 아닙니다. 연약한 성도가 다시 일어나 달릴 수 있도록 서로 돕고 곧은 길을 만들어 주라는 공동체를 향한 권면입니다.']
+];
+const TAGNAME=['① 예수님을 생각하라','② 징계는 사랑','③ 징계의 목적','④ 다시 일어나라'];
+const vchips=$('#vchips'), vpanel=$('#vpanel');
+let vi=0;
+function showVerse(i,anim=true){
+  vi=i;
+  $$('.chip',vchips).forEach((c,k)=>c.classList.toggle('on',k===i));
+  const draw=()=>{
+    const [n,tg,txt,note]=V[i];
+    vpanel.innerHTML=`<span class="tag" style="background:${COLORS[tg]}">${TAGNAME[tg]}</span>
+      <p class="vtext">“${txt}”</p><div class="vref">히브리서 12장 ${n}절</div>
+      <div class="vnote"><small>설교 속 해설</small>${note}</div>
+      <div class="vnav"><button id="vp" ${i===0?'disabled':''}>← 이전 절</button><button id="vn" ${i===V.length-1?'disabled':''}>다음 절 →</button></div>`;
+    $('#vp').onclick=()=>showVerse(vi-1);$('#vn').onclick=()=>showVerse(vi+1);
+    vpanel.classList.remove('swap');
+  };
+  if(anim){vpanel.classList.add('swap');setTimeout(draw,200)}else draw();
+}
+V.forEach((v,i)=>{const b=el('button','chip',v[0]+'절');b.onclick=()=>showVerse(i);vchips.appendChild(b)});
+showVerse(0,false);
+
+/* ===== 03 빈칸 채우기 ===== */
+const FILLS=[
+ {ref:'히브리서 12:6',t:'주께서 그 [[사랑]]하시는 자를 [[징계]]하시고 그가 받아들이시는 아들마다 [[채찍질]]하심이라',x:['미워','용서']},
+ {ref:'히브리서 12:8',t:'징계는 다 받는 것이거늘 너희에게 없으면 [[사생자]]요 친아들이 아니니라',x:['종','나그네','제자']},
+ {ref:'히브리서 12:10',t:'그들은 잠시 자기의 뜻대로 우리를 징계하였거니와 오직 하나님은 우리의 [[유익]]을 위하여 그의 [[거룩하심]]에 참여하게 하시느니라',x:['영광','능력']},
+ {ref:'히브리서 12:11',t:'무릇 징계가 당시에는 즐거워 보이지 않고 [[슬퍼]] 보이나 [[후에]] 그로 말미암아 연단 받은 자들은 의와 [[평강]]의 열매를 맺느니라',x:['기뻐','먼저','능력']},
+ {ref:'히브리서 12:12',t:'그러므로 피곤한 [[손]]과 연약한 [[무릎]]을 일으켜 세우고',x:['눈','허리']}
+];
+const fbox=$('#fillBox');
+const fdone=new Set();
+FILLS.forEach((f,qi)=>{
+  const q=el('div','fq');
+  const parts=f.t.split(/\[\[(.+?)\]\]/);
+  const txt=el('div','txt');
+  const blanks=[];const answers=[];
+  parts.forEach((p,i)=>{
+    if(i%2===0){txt.appendChild(document.createTextNode(p))}
+    else{const b=el('span','blank');b.dataset.idx=blanks.length;blanks.push(b);answers.push(p);txt.appendChild(b)}
+  });
+  q.appendChild(el('div','ref',f.ref));q.appendChild(txt);
+  const bank=el('div','bank');
+  const words=shuffle(answers.concat(f.x));
+  const state=blanks.map(()=>null);
+  const btns=words.map(w=>{const b=el('button','',w);b.onclick=()=>{
+      const k=state.findIndex(s=>s===null);if(k<0)return;
+      state[k]=b;blanks[k].textContent=w;blanks[k].className='blank';b.disabled=true;msg.textContent=''};
+    bank.appendChild(b);return b});
+  blanks.forEach((bl,k)=>bl.onclick=()=>{if(state[k]){state[k].disabled=false;state[k]=null;bl.textContent='';bl.className='blank';msg.textContent=''}});
+  const acts=el('div','acts');
+  const chk=el('button','btn','확인'), rst=el('button','btn ghost','지우기'), msg=el('span','fmsg');
+  chk.onclick=()=>{
+    if(state.some(s=>s===null)){msg.textContent='빈칸을 모두 채워 주세요.';msg.style.color='var(--sub)';return}
+    let all=true;
+    blanks.forEach((bl,k)=>{const ok=bl.textContent===answers[k];bl.className='blank '+(ok?'ok':'no');if(!ok)all=false});
+    if(all){msg.textContent='정답입니다 ✓';msg.style.color='var(--ok)';fdone.add(qi);if(fdone.size===FILLS.length)done('fill','빈칸 채우기를 모두 완료했어요')}
+    else{msg.textContent='붉은 칸을 눌러 다시 채워 보세요.';msg.style.color='var(--no)'}
+  };
+  rst.onclick=()=>{blanks.forEach((bl,k)=>{if(state[k]){state[k].disabled=false;state[k]=null}bl.textContent='';bl.className='blank'});msg.textContent=''};
+  acts.append(chk,rst,msg);
+  q.append(bank,acts);fbox.appendChild(q);
+});
+
+/* ===== 04 퀴즈 ===== */
+const QZ=[
+ {q:'3절에서 “생각하라”의 원어적 의미는 무엇일까요?',a:'깊이 생각하다, 충분히 숙고하다',w:['잠깐 떠올려 보다','따라 하다','소리 내어 외치다'],e:'단순히 한 번 떠올려 보라는 뜻이 아닙니다. 예수님이 어떤 고난을 받으셨고, 그 의미가 무엇이며, 어떻게 견디셨는지를 깊이 생각하라는 것입니다.'},
+ {q:'고난 가운데 예수님을 생각한다는 것은 무엇을 기억하는 것일까요?',a:'나를 위해 십자가를 지신 주님의 사랑',w:['예수님도 참으셨으니 나도 참아야 한다는 교훈','고난은 누구나 겪는다는 사실','고난에는 반드시 이유가 있다는 원리'],e:'“예수님도 참으셨으니 나도 참아야지”가 아닙니다. 나를 구원하시기 위해 생명까지 내어주신 주님의 사랑을 기억하는 것입니다.'},
+ {q:'4절 “아직 피 흘리기까지는 대항하지 아니하고”의 올바른 이해는?',a:'순교하라는 요구가 아니라, 피 흘리기까지 싸우신 예수님을 기억하며 믿음을 포기하지 말라는 권면',w:['너희의 고난은 아무것도 아니라는 꾸짖음','이제 피 흘리기까지 싸우라는 명령','죄와 싸우는 일은 그만두라는 뜻'],e:'고난이 아무것도 아니라는 뜻이 아니라, 아직 목숨을 걸어야 하는 자리까지는 가지 않았다는 뜻입니다. 그 길을 끝까지 가신 분이 예수님입니다.'},
+ {q:'‘징계’로 번역된 헬라어 ‘파이데이아’의 뜻은?',a:'자녀를 양육하고 교육하고 훈련하는 것',w:['죄에 대한 형벌을 내리는 것','자녀를 내쫓는 것','재판하여 정죄하는 것'],e:'잘못을 바로잡는 책망과 교정도 포함하지만, 궁극적인 목적은 벌 자체가 아니라 자녀를 바르게 성장시키는 데 있습니다.'},
+ {q:'5절이 말하는 징계를 받는 두 가지 잘못된 태도는?',a:'징계를 경히 여기는 것 / 징계로 인해 낙심하는 것',w:['징계를 기뻐하는 것 / 징계를 피하는 것','징계를 숨기는 것 / 징계를 자랑하는 것','징계를 원망하는 것 / 징계를 잊는 것'],e:'경히 여기는 사람은 자기 삶을 돌아보지 않고, 낙심하는 사람은 하나님이 자신을 버리셨다고 생각하며 경주를 포기하려 합니다.'},
+ {q:'8절에 따르면, 징계가 전혀 없다면 그는 어떤 사람일까요?',a:'사생자요 친아들이 아닌 사람',w:['아주 믿음이 좋은 사람','이미 성화가 끝난 사람','하나님이 특별히 아끼는 사람'],e:'하나님의 자녀라면 징계를 받는 것이 당연합니다. 징계는 버림받았다는 표시가 아니라 아들이라는 증거입니다.'},
+ {q:'육신의 아버지와 하나님 아버지의 징계는 어떻게 다를까요?',a:'육신의 아버지는 자기 뜻대로, 하나님은 우리의 유익을 위해 징계하신다',w:['육신의 아버지는 사랑하지 않고, 하나님만 사랑하신다','육신의 아버지는 엄하고, 하나님은 항상 부드러우시다','둘 다 똑같이 자기 뜻대로 징계한다'],e:'육신의 부모는 사랑하지만 완전하지 않습니다. 하나님은 완전하시고 우리보다 우리를 더 잘 아시는 분입니다.'},
+ {q:'하나님이 우리에게 주시려는 “더 근본적인 유익”은 무엇일까요?',a:'우리를 거룩하게 하시는 것 (예수님을 닮아가는 것)',w:['건강하고 경제적으로 어려움 없이 사는 것','자녀가 성공하고 하는 일마다 잘되는 것','고난을 전혀 겪지 않는 것'],e:'건강과 형통도 하나님이 주시는 귀한 복이지만, 구원의 목적은 편안한 삶이 아니라 예수 그리스도의 형상을 닮은 백성으로 세우시는 것입니다.'},
+ {q:'11절에서 설교자가 특별히 짚은 중요한 단어는?',a:'후에',w:['즐거워','연단','채찍'],e:'지금은 슬프지만, 하나님은 그 훈련을 통해 “그 후에” 의와 평강의 열매를 맺게 하십니다. 그 열매가 언제 나타날지는 알지 못합니다.'},
+ {q:'지친 우리가 다시 일어날 수 있는 근거는 어디에 있을까요?',a:'우리 자신이 아니라 우리를 구원하신 하나님께 있다',w:['우리의 굳센 의지와 노력','고난이 곧 끝날 것이라는 기대','다른 사람과의 경쟁심'],e:'이사야 35장의 약속처럼 하나님이 오셔서 구원하시고, 그 약속이 예수 그리스도를 통해 성취되었습니다. 그리고 13절은 함께 달리며 서로 일으켜 주라고 말씀합니다.'}
+];
+const qb=$('#quizBox');
+let qi=0,score=0;
+function renderQ(){
+  if(qi>=QZ.length){
+    const msgs=score===QZ.length?'완벽해요! 말씀이 마음에 새겨졌네요.':score>=7?'아주 잘하셨어요. 조금만 더 복습하면 완벽합니다.':'본문과 한눈에 보기를 한 번 더 읽고 다시 도전해 보세요.';
+    qb.innerHTML=`<div class="result"><div class="big">${score}<span style="font-size:.4em;color:var(--sub);-webkit-text-fill-color:var(--sub)"> / ${QZ.length}</span></div><p>${msgs}</p><button class="btn" id="qre">다시 풀기</button></div>`;
+    $('#qre').onclick=()=>{qi=0;score=0;renderQ()};
+    if(score>=7)done('quiz','퀴즈 완료 · '+score+'점');
+    return;
+  }
+  const Q=QZ[qi];
+  const opts=shuffle([{t:Q.a,ok:true},...Q.w.map(t=>({t,ok:false}))]);
+  qb.innerHTML=`<div class="qbar"><i style="width:${qi/QZ.length*100}%"></i></div>
+    <div class="qmeta">문제 ${qi+1} / ${QZ.length}</div><h3 class="qq">${Q.q}</h3><div class="opts"></div><div class="qfoot"></div>`;
+  requestAnimationFrame(()=>{$('.qbar i',qb).style.width=(qi+1)/QZ.length*100+'%'});
+  const box=$('.opts',qb);
+  opts.forEach(o=>{
+    const b=el('button','opt',o.t);
+    b.onclick=()=>{
+      $$('.opt',box).forEach(x=>x.disabled=true);
+      if(o.ok){b.classList.add('ok');score++}
+      else{b.classList.add('no');$$('.opt',box).forEach((x,k)=>{if(opts[k].ok)x.classList.add('ok');else if(x!==b)x.classList.add('dim')})}
+      box.after(Object.assign(el('div','expl',(o.ok?'👏 정답! ':'💡 ')+Q.e)));
+      const nb=el('button','btn',qi===QZ.length-1?'결과 보기':'다음 문제');
+      nb.onclick=()=>{qi++;renderQ()};
+      $('.qfoot',qb).appendChild(nb);
+    };
+    box.appendChild(b);
+  });
+}
+renderQ();
+
+/* ===== 05 짝짓기 ===== */
+const PAIRS=[
+ ['파이데이아','자녀를 양육하고 교육하고 훈련하는 것'],
+ ['“후에”','의와 평강의 열매를 맺게 되는 때'],
+ ['사생자','징계를 받지 않는, 친아들이 아닌 자'],
+ ['이사야 53:5','예수님이 우리의 죄의 형벌을 대신 받으심'],
+ ['이사야 35:3-4','약한 손을 강하게 하라, 하나님이 오사 구원하시리라'],
+ ['성화','성령의 역사로 거룩한 삶을 살도록 변화되는 것']
+];
+let msel=null,mdone=0,mmis=0;
+function renderMatch(){
+  msel=null;mdone=0;mmis=0;
+  const g=$('#mgrid');g.innerHTML='';
+  const L=el('div','mcol'),R=el('div','mcol');
+  shuffle(PAIRS.map((p,i)=>i)).forEach(i=>{const b=el('button','mi',PAIRS[i][0]);b.dataset.i=i;b.onclick=()=>pick(b,'L');L.appendChild(b)});
+  shuffle(PAIRS.map((p,i)=>i)).forEach(i=>{const b=el('button','mi',PAIRS[i][1]);b.dataset.i=i;b.onclick=()=>pick(b,'R');R.appendChild(b)});
+  g.append(L,R);upd();
+}
+function upd(){$('#mstat').textContent=`${mdone} / ${PAIRS.length} 완료 · 실수 ${mmis}회`}
+function pick(b,side){
+  if(b.classList.contains('done'))return;
+  if(!msel||msel.side===side){
+    if(msel)msel.b.classList.remove('sel');
+    msel={b,side};b.classList.add('sel');return;
+  }
+  const a=msel;msel=null;a.b.classList.remove('sel');
+  if(a.b.dataset.i===b.dataset.i){
+    [a.b,b].forEach(x=>{x.classList.add('done');x.disabled=true});mdone++;upd();
+    if(mdone===PAIRS.length)done('match','짝짓기를 모두 완료했어요');
+  }else{
+    mmis++;upd();[a.b,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),450)});
+  }
+}
+$('#mreset').onclick=renderMatch;renderMatch();
+
+/* ===== 06 순서 맞추기 ===== */
+const FLOW=['고난을 만나면 먼저 예수님을 생각하라','하나님의 징계는 자녀를 향한 사랑의 표현이다','하나님의 징계에는 분명한 목적이 있다','징계를 받아들이고 다시 일어나 경주를 계속하라'];
+let onext=0,omis=0;
+function renderOrder(){
+  onext=0;omis=0;
+  const s=$('#slots'),p=$('#pool');s.innerHTML='';p.innerHTML='';
+  FLOW.forEach((_,i)=>s.appendChild(el('div','slot',`<span class="n">${i+1}</span><span class="st">?</span>`)));
+  shuffle(FLOW.map((t,i)=>i)).forEach(i=>{
+    const b=el('button','',FLOW[i]);
+    b.onclick=()=>{
+      if(i===onext){
+        const sl=s.children[onext];sl.classList.add('fill');$('.st',sl).textContent=FLOW[i];
+        b.disabled=true;onext++;ostat();
+        if(onext===FLOW.length)done('order','순서 맞추기를 완료했어요');
+      }else{omis++;ostat();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),450)}
+    };
+    p.appendChild(b);
+  });
+  ostat();
+}
+function ostat(){$('#ostat').textContent=onext===FLOW.length?`완성! 실수 ${omis}회`:`${onext} / ${FLOW.length} · 실수 ${omis}회`}
+$('#oreset').onclick=renderOrder;renderOrder();
+
+/* ===== 07 적용 ===== */
+const AP=[
+ ['예수님을 생각하세요','우리를 위해서 고난 받으신 예수님을 생각하며, 예수님의 십자가의 고난이 우리를 향한 하나님의 사랑이라는 것을 기억하세요. 고난을 하나님의 사랑이 사라졌다는 증거로 생각하지 말고, 오히려 그 고난을 통해서 하나님의 사랑을 확인하는 시간이 되시기 바랍니다.'],
+ ['고난 가운데서도 거룩함을 바라보세요','우리는 고난이 빨리 지나가기를 원합니다. 그러나 하나님께서는 그 고난 가운데서 우리를 빚어 가십니다. 어려움이 찾아올 때 그 이유를 다 알려고 하기보다 하나님의 말씀 앞에서 자신의 삶을 돌아보고, 하나님을 더욱 의지해야 합니다.'],
+ ['주저앉지 말고 서로를 붙드세요','“피곤한 손과 연약한 무릎을 일으켜 세우라” 우리를 붙드시는 하나님, 중보하시는 예수 그리스도, 우리 안에서 역사하시는 성령께서 계십니다. 그러므로 다시 일어나십시오. 그리고 지쳐 있는 성도들의 손도 붙들어 주십시오.']
+];
+const al=$('#applyList');
+AP.forEach((a,i)=>{
+  const c=el('div','card ap reveal',`<span class="num" style="background:${COLORS[i]}">${i+1}</span><div><h3>${a[0]}</h3><p>${a[1]}</p></div>`);
+  al.appendChild(c);io.observe(c);
+});
+const CK=['고난 앞에서 “왜?”라고 묻기 전에, 십자가를 한 번 깊이 묵상하기','어려운 일이 있을 때 말씀 앞에서 내 삶을 돌아보기','지쳐 있는 성도 한 분에게 연락해서 안부 묻고 기도해 드리기','이번 주도 낙심하지 않고 믿음의 경주 계속하기'];
+const KEY='heb12-review-checks';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const cb=$('#checks');
+CK.forEach((t,i)=>{
+  const b=el('button','ck'+(saved.includes(i)?' on':''),`<span class="box">✓</span><span>${t}</span>`);
+  b.onclick=()=>{
+    b.classList.toggle('on');
+    const now=$$('.ck',cb).map((x,k)=>x.classList.contains('on')?k:-1).filter(k=>k>=0);
+    try{localStorage.setItem(KEY,JSON.stringify(now))}catch(e){}
+  };
+  cb.appendChild(b);
+});
+updateRing();
+</script>
+</body>
+</html>
