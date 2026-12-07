@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>예수님이 세우시는 교회 · 복습</title>
+<style>
+:root{
+  --bg:#fbfbfd; --bg2:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --sub:#6e6e73; --line:rgba(0,0,0,.08);
+  --blue:#0071e3; --blue-soft:rgba(0,113,227,.10); --green:#30a46c; --red:#e5484d; --gold:#b7791f;
+  --shadow:0 4px 24px rgba(0,0,0,.06); --shadow-lg:0 12px 40px rgba(0,0,0,.10);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000; --bg2:#0d0d0f; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989d; --line:rgba(255,255,255,.12);
+    --blue:#2997ff; --blue-soft:rgba(41,151,255,.16); --green:#32d583; --red:#ff6369; --gold:#f5b94a;
+    --shadow:0 4px 24px rgba(0,0,0,.5); --shadow-lg:0 12px 40px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:50;transition:width .1s}
+/* nav */
+nav{
+  position:sticky;top:0;z-index:40;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line);
+}
+nav .in{max-width:980px;margin:0 auto;padding:0 20px;height:48px;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+nav .brand{font-weight:600}
+nav .links{display:flex;gap:18px;color:var(--sub);overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav a{color:var(--sub);text-decoration:none;white-space:nowrap;transition:color .2s}
+nav a:hover{color:var(--text)}
+
+section{padding:96px 20px;max-width:980px;margin:0 auto}
+.eyebrow{font-size:14px;font-weight:600;color:var(--blue);letter-spacing:.02em;margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,48px);line-height:1.15;font-weight:700;letter-spacing:-0.03em;margin-bottom:14px}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--sub);max-width:640px;margin-bottom:40px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* hero */
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:60px}
+#hero .tag{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:600;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:24px}
+#hero h1{font-size:clamp(44px,9vw,92px);line-height:1.05;font-weight:800;letter-spacing:-0.045em;
+  background:linear-gradient(135deg,var(--text) 30%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero p{font-size:clamp(18px,2.6vw,26px);color:var(--sub);margin-top:22px;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;padding:13px 28px;border-radius:99px;
+  transition:transform .2s,box-shadow .2s,opacity .2s;text-decoration:none}
+.btn:hover{transform:scale(1.04);box-shadow:0 8px 24px rgba(0,113,227,.35)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--blue-soft);color:var(--blue)}
+.btn.ghost:hover{box-shadow:none}
+#hero .btn{margin-top:40px}
+.scrollhint{margin-top:56px;color:var(--sub);font-size:13px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* generic card */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+.quote{font-size:clamp(19px,2.6vw,26px);font-weight:600;line-height:1.5;letter-spacing:-0.02em}
+.ref{display:block;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bg2);color:var(--sub);margin-bottom:10px}
+.badge.mine{background:rgba(183,121,31,.15);color:var(--gold)}
+
+/* Q&A */
+.qa{display:grid;gap:18px}
+.bubble{padding:22px 26px;border-radius:26px;max-width:620px;opacity:0;transform:translateY(16px) scale(.97);transition:all .6s cubic-bezier(.2,.7,.2,1);display:none}
+.bubble.show{display:block;opacity:1;transform:none}
+.bubble.jesus{background:var(--bg2)}
+.bubble.people{background:var(--card);box-shadow:var(--shadow);margin-left:auto}
+.bubble.peter{background:var(--blue);color:#fff;margin-left:auto}
+.bubble.peter .ref{color:rgba(255,255,255,.8)}
+.bubble .who{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.bubble.peter .who{color:rgba(255,255,255,.8)}
+.bubble.jesus .who{color:var(--blue)}
+.qa-ctl{margin-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qa-ctl .step{font-size:13px;color:var(--sub)}
+
+/* flip cards */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.flip{perspective:1200px;height:430px;border-radius:var(--radius);display:block;width:100%;text-align:left}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:30px;overflow:auto;box-shadow:var(--shadow)}
+.face.front{background:var(--card);display:flex;flex-direction:column;justify-content:space-between}
+.face.back{background:var(--card);transform:rotateY(180deg);outline:2px solid var(--blue);outline-offset:-2px}
+.num{font-size:15px;font-weight:700;color:var(--blue)}
+.face h3{font-size:clamp(22px,3vw,28px);line-height:1.3;font-weight:700;letter-spacing:-0.025em}
+.face .tap{font-size:13px;color:var(--sub)}
+.face.back ul{list-style:none;display:grid;gap:11px;font-size:15.5px;margin-top:14px}
+.face.back li{padding-left:18px;position:relative}
+.face.back li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.face.back .v{font-weight:600;color:var(--blue)}
+.face.back .res{margin-top:16px;padding:12px 14px;background:var(--blue-soft);border-radius:14px;font-weight:600;font-size:15px}
+.flipbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:14px;color:var(--sub)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--blue)}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.mapwrap{grid-template-columns:1fr}}
+.map{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.map svg{width:100%;height:auto;display:block}
+.map .lbl{font-size:15px;font-weight:600;fill:var(--text)}
+.map .sub{font-size:11px;fill:var(--sub)}
+.map .pin{fill:var(--bg2);stroke:var(--sub);stroke-width:2}
+.map .pin.hot{fill:var(--blue);stroke:var(--blue)}
+.map .old{stroke:var(--line);stroke-width:3;stroke-dasharray:6 8;fill:none}
+.map .go{stroke:var(--blue);stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:190;stroke-dashoffset:190}
+.map.run .go{animation:draw 1.8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.map .dotp{fill:var(--blue);opacity:0}
+.map.run .dotp{opacity:1;animation:mv 1.8s ease forwards}
+@keyframes mv{from{transform:translateY(0)}to{transform:translateY(-190px)}}
+.map .temple{opacity:0;transition:opacity .6s 1.6s}
+.map.run .temple{opacity:1}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.vs{padding:18px;border-radius:18px;background:var(--bg2);font-size:15px}
+.vs b{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.vs.j{background:var(--blue-soft)} .vs.j b{color:var(--blue)}
+.vs.j .strike{display:none}
+.hidden{display:none !important}
+.fade{animation:fadeIn .7s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.facts{display:grid;gap:12px;margin-top:20px}
+.fact{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);font-size:15px}
+
+/* quiz common */
+.qcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;margin-bottom:18px}
+.qcard.done{opacity:.97}
+.qtext{font-size:clamp(18px,2.4vw,22px);font-weight:600;line-height:1.55;letter-spacing:-0.02em;margin-bottom:18px}
+.blank{display:inline-block;min-width:84px;text-align:center;border-bottom:3px solid var(--blue);color:var(--blue);padding:0 6px;margin:0 2px;transition:all .3s}
+.blank.ok{color:var(--green);border-color:var(--green)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{padding:11px 20px;border-radius:99px;background:var(--bg2);font-weight:600;font-size:16px;transition:all .2s}
+.opt:hover{background:var(--blue-soft);color:var(--blue)}
+.opt.right{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red);color:#fff;animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg2);font-size:15px;color:var(--sub)}
+.fb b{color:var(--text)}
+.fb.good{background:color-mix(in srgb,var(--green) 14%,transparent)}
+.ox{display:flex;gap:14px}
+.ox button{flex:1;max-width:160px;padding:16px;border-radius:18px;background:var(--bg2);font-size:26px;font-weight:700;transition:all .2s}
+.ox button:hover:not(:disabled){background:var(--blue-soft)}
+.ox button.right{background:var(--green);color:#fff}
+.ox button.wrong{background:var(--red);color:#fff;animation:shake .4s}
+.ox button:disabled{cursor:default}
+
+/* ordering */
+.slots{display:grid;gap:10px;margin-bottom:22px}
+.slot{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:2px dashed var(--line);min-height:62px;color:var(--sub);transition:all .4s}
+.slot .n{width:30px;height:30px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.slot.fill{border:2px solid var(--blue);background:var(--blue-soft);color:var(--text);font-weight:600;animation:fadeIn .5s}
+.slot.fill .n{background:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:13px 20px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:16px;transition:transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip.gone{visibility:hidden}
+.chip.bad{animation:shake .4s;background:color-mix(in srgb,var(--red) 18%,var(--card))}
+
+/* score */
+.score{text-align:center}
+.ring{width:200px;height:200px;margin:0 auto 24px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--bg2)}
+.ring .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;letter-spacing:-0.04em}
+.ring .t small{font-size:16px;color:var(--sub);font-weight:600}
+.score p{font-size:19px;color:var(--sub);margin-bottom:26px}
+
+/* reflect */
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);background:var(--bg2);color:var(--text);
+  border-radius:18px;padding:18px;font:inherit;font-size:17px;line-height:1.6;outline:none;transition:border .2s,box-shadow .2s}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.saved{font-size:13px;color:var(--green);height:18px;margin-top:8px;opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+.finale{margin-top:48px;text-align:center;padding:56px 28px;border-radius:32px;background:linear-gradient(160deg,var(--blue-soft),transparent)}
+.finale .quote{font-size:clamp(22px,3.4vw,34px);font-weight:700}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:40px 20px 70px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav><div class="in">
+  <span class="brand">44주년 복습</span>
+  <div class="links">
+    <a href="#ask">질문</a><a href="#cards">네 가지 교회</a><a href="#map">가이사랴</a><a href="#fill">빈칸</a><a href="#order">순서</a><a href="#ox">O/X</a><a href="#reflect">묵상</a>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="tag rv">교회창립 44주년 · 마태복음 16:13-19</span>
+  <h1 class="rv">예수님이<br>세우시는 교회</h1>
+  <p class="rv">네 가지 질문으로 오늘의 말씀을 다시 만나 봅니다.<br>카드를 뒤집고, 빈칸을 채우고, 퀴즈로 확인해 보세요.</p>
+  <a class="btn rv" href="#ask">복습 시작하기 ›</a>
+  <div class="scrollhint">아래로 스크롤</div>
+</section>
+
+<!-- 1. ASK -->
+<section id="ask">
+  <div class="eyebrow rv">Step 1 · 본문 따라가기</div>
+  <h2 class="rv">“너희는 나를<br>누구라 하느냐”</h2>
+  <p class="lead rv">버튼을 눌러 빌립보 가이사랴에서 오간 대화를 한 장면씩 따라가 보세요.</p>
+  <div class="qa" id="qa">
+    <div class="bubble jesus"><div class="who">예수님 · 13절</div><div class="quote">“예수께서 빌립보 가이사랴 지방에 이르러 제자들에게 물어 이르시되 사람들이 인자를 누구라 하느냐”</div></div>
+    <div class="bubble people"><div class="who">제자들 · 14절</div><div class="quote">“이르되 더러는 세례 요한, 더러는 엘리야, 어떤 이는 예레미야나 선지자 중의 하나라 하나이다”</div>
+      <p class="note">예수님에 대한 사람들의 평가는 잘 한 평가입니다. 그런데 이 대답은 예수님이 원하시는 대답이 아니었습니다.</p></div>
+    <div class="bubble jesus"><div class="who">예수님 · 15절</div><div class="quote">“이르시되 너희는 나를 누구라 하느냐”</div></div>
+    <div class="bubble peter"><div class="who">시몬 베드로 · 16절</div><div class="quote">“주는 그리스도시요 살아계신 하나님의 아들이시니이다”</div></div>
+    <div class="bubble jesus"><div class="who">예수님 · 17절</div><div class="quote">“바요나 시몬아 네가 복이 있도다 이를 네게 알게 한 이는 혈육이 아니요 하늘에 계신 내 아버지시니라”</div>
+      <p class="note">이렇게 베드로를 칭찬하신 이후, 예수님께서 처음으로 교회에 대해서 언급하십니다.</p></div>
+  </div>
+  <div class="qa-ctl">
+    <button class="btn" id="qaNext">대화 시작하기</button>
+    <button class="btn ghost hidden" id="qaReset">처음부터</button>
+    <span class="step" id="qaStep"></span>
+  </div>
+</section>
+
+<!-- 2. CARDS -->
+<section id="cards" style="background:var(--bg2);max-width:none">
+ <div style="max-width:940px;margin:0 auto">
+  <div class="eyebrow rv">Step 2 · 핵심 정리</div>
+  <h2 class="rv">예수님이 세우시는<br>네 가지 교회</h2>
+  <p class="lead rv">카드를 누르면 뒤집힙니다. 네 장을 모두 열어 보세요.</p>
+  <div class="flipbar rv"><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><span id="flipCount">0 / 4 확인</span></div>
+  <div class="grid4" id="flipGrid"></div>
+ </div>
+</section>
+
+<!-- 3. MAP -->
+<section id="map">
+  <div class="eyebrow rv">Step 3 · 왜 하필 그곳이었을까</div>
+  <h2 class="rv">예수님은 왜<br>북쪽으로 가셨을까</h2>
+  <p class="lead rv">갈릴리 사역을 마치시고 예루살렘으로 가셔야 하는데, 갑자기 방향을 바꾸십니다. 지도를 따라가 보세요.</p>
+  <div class="mapwrap rv">
+    <div class="map" id="mapBox">
+      <svg viewBox="0 0 400 480" role="img" aria-label="갈릴리에서 빌립보 가이사랴로 북상하는 개념도">
+        <path class="old" d="M200 250 L200 420"/>
+        <path class="go" id="goPath" d="M200 250 L200 60"/>
+        <circle class="pin" cx="200" cy="60" r="12"/>
+        <circle class="pin" cx="200" cy="250" r="12"/>
+        <circle class="pin" cx="200" cy="420" r="12"/>
+        <circle class="dotp" cx="200" cy="250" r="9"/>
+        <text class="lbl" x="226" y="56">빌립보 가이사랴</text><text class="sub" x="226" y="74">로마 황제 숭배 신전</text>
+        <text class="lbl" x="226" y="254">갈릴리</text><text class="sub" x="226" y="272">사역을 마치신 곳</text>
+        <text class="lbl" x="226" y="424">예루살렘</text><text class="sub" x="226" y="442">가야 할 십자가의 길</text>
+        <g class="temple"><text x="120" y="48" font-size="34">🏛️</text></g>
+        <text class="sub" x="14" y="470">※ 위치 관계를 단순화한 개념도</text>
+      </svg>
+    </div>
+    <div>
+      <button class="btn" id="mapGo">예수님의 발걸음 따라가기</button>
+      <div class="facts hidden" id="mapFacts">
+        <div class="fact fade">빌립보 가이사랴에는 <b>로마 황제를 숭배하는 신전</b>이 있었던 곳입니다.</div>
+        <div class="fact fade" style="animation-delay:.25s">바로 그 신전 앞에서 예수님은 제자들의 신앙고백을 듣기를 원하셨습니다.</div>
+        <button class="btn ghost fade" id="vsBtn" style="animation-delay:.5s;justify-self:start">두 ‘신의 아들’ 비교하기</button>
+      </div>
+    </div>
+  </div>
+  <div class="versus hidden" id="versus">
+    <div class="vs fade"><b>로마 황제</b>옥타비아누스는 양아버지 카이사르의 아들임을 내세워 자신을 <b style="display:inline;color:var(--text)">Divi Filius(신의 아들)</b>라 칭함</div>
+    <div class="vs j fade" style="animation-delay:.3s"><b>예수님</b>“주는 그리스도시요 살아계신 하나님의 아들이시니이다” — 하나님의 아들이라는 의미는 <b style="display:inline">주인</b>이라는 의미</div>
+  </div>
+  <div class="card rv" style="margin-top:28px">
+    <span class="badge">두 가지 고백</span>
+    <p style="font-size:18px"><b>그리스도</b>(메시야) = 기름부음 받은 자 = 구원자 → 예수님을 <b style="color:var(--blue)">구주</b>로 고백<br>
+    <b>하나님의 아들</b> → 예수님이 내 인생의 참된 <b style="color:var(--blue)">주인</b>이심을 고백</p>
+  </div>
+</section>
+
+<!-- 4. FILL -->
+<section id="fill" style="background:var(--bg2);max-width:none">
+ <div style="max-width:940px;margin:0 auto">
+  <div class="eyebrow rv">Step 4 · 말씀 외우기</div>
+  <h2 class="rv">빈칸을 채워 보세요</h2>
+  <p class="lead rv">오늘 본문의 핵심 구절입니다. 알맞은 단어를 골라 주세요.</p>
+  <div id="fillList"></div>
+ </div>
+</section>
+
+<!-- 5. ORDER -->
+<section id="order">
+  <div class="eyebrow rv">Step 5 · 설교의 흐름</div>
+  <h2 class="rv">설교 순서대로<br>눌러 보세요</h2>
+  <p class="lead rv">오늘 말씀에서 예수님이 세우시는 교회의 네 가지 모습을, 설교에 나온 순서대로 눌러 채워 보세요.</p>
+  <div class="slots" id="slots"></div>
+  <div class="chips" id="chips"></div>
+  <div class="fb hidden" id="orderFb"></div>
+  <div style="margin-top:20px"><button class="btn ghost" id="orderReset">다시 섞기</button></div>
+</section>
+
+<!-- 6. OX -->
+<section id="ox" style="background:var(--bg2);max-width:none">
+ <div style="max-width:940px;margin:0 auto">
+  <div class="eyebrow rv">Step 6 · 이해 확인</div>
+  <h2 class="rv">O / X 퀴즈</h2>
+  <p class="lead rv">맞으면 O, 틀리면 X. 설교 내용으로 풀어 보세요.</p>
+  <div id="oxList"></div>
+ </div>
+</section>
+
+<!-- 7. SCORE -->
+<section id="score">
+  <div class="score card rv" style="padding:56px 28px">
+    <div class="eyebrow">Step 7 · 결과</div>
+    <div class="ring">
+      <svg width="200" height="200" viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="80"/><circle class="fg" id="ringFg" cx="100" cy="100" r="80"/></svg>
+      <div class="t"><span><span id="scoreN">0</span><small> / <span id="scoreT">0</span></small></span></div>
+    </div>
+    <p id="scoreMsg">퀴즈를 풀면 여기에 점수가 나타납니다.</p>
+    <button class="btn ghost" id="quizReset">퀴즈 다시 풀기</button>
+    <p class="note">점수는 빈칸 채우기와 O/X 퀴즈를 첫 번째 시도에 맞힌 개수입니다.</p>
+  </div>
+</section>
+
+<!-- 8. REFLECT -->
+<section id="reflect">
+  <div class="eyebrow rv">Step 8 · 묵상</div>
+  <h2 class="rv">나의 고백으로<br>마무리</h2>
+  <div class="card rv" style="margin-bottom:22px">
+    <span class="badge mine">설교 중 질문</span>
+    <p class="quote">“그러므로 브리지교회는 누구의 교회입니까?”</p>
+  </div>
+  <div class="card rv" style="margin-bottom:22px">
+    <span class="badge mine">설교 중 고백</span>
+    <p class="quote">“예수님이 내 인생의 구원자이기에 그래서 예수님이 내 인생의 주인이십니다.”</p>
+  </div>
+  <p class="lead rv" style="margin-bottom:18px">나에게 예수님은 어떤 분이신가요? 복음이신 예수님을 전하고 싶은 가족과 이웃은 누구인가요? 적어 보세요.</p>
+  <textarea id="memo" class="rv" placeholder="여기에 나의 고백과 다짐을 적어 보세요."></textarea>
+  <div class="saved" id="saved">이 기기에 저장되었습니다</div>
+  <p class="note">적은 내용은 이 기기의 브라우저에만 저장되며, 어디로도 전송되지 않습니다.</p>
+
+  <div class="finale rv">
+    <p class="quote">“교회는 하나님의 꿈입니다.<br>이 하나님의 꿈을 누가 이루셨습니까?<br>예수님이 이루셨습니다.”</p>
+    <p class="note" style="margin-top:24px">“내가 하나님의 아들의 이름을 믿는 너희에게 이것을 쓰는 것은<br>너희로 하여금 너희에게 영생이 있음을 알게 하려 함이라” (요한일서 5:13)</p>
+  </div>
+</section>
+
+<footer>브리지교회 창립 44주년 · 예수님이 세우시는 교회 (마태복음 16:13-19)<br>설교문과 성경 구절의 인용은 원고 그대로이며, 퀴즈 문제와 해설은 복습을 위해 새로 쓴 것입니다.</footer>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* progress + reveal */
+const bar=$('#progress');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* Step1 Q&A */
+const bubbles=$$('#qa .bubble');let qi=0;
+const qaNext=$('#qaNext'),qaReset=$('#qaReset'),qaStep=$('#qaStep');
+function qaRender(){
+  bubbles.forEach((b,i)=>b.classList.toggle('show',i<qi));
+  qaStep.textContent=qi?`${qi} / ${bubbles.length}`:'';
+  qaNext.textContent=qi===0?'대화 시작하기':(qi>=bubbles.length?'끝까지 읽었어요 ✓':'다음 장면 ›');
+  qaNext.disabled=qi>=bubbles.length; qaNext.style.opacity=qi>=bubbles.length?.5:1;
+  qaReset.classList.toggle('hidden',qi===0);
+}
+qaNext.onclick=()=>{if(qi<bubbles.length){qi++;qaRender();bubbles[qi-1].scrollIntoView({behavior:'smooth',block:'center'})}};
+qaReset.onclick=()=>{qi=0;qaRender()};
+qaRender();
+
+/* Step2 flip cards */
+const CARDS=[
+ {n:'첫 번째',t:'예수님의 교회는 핏값으로 사신 내 교회다',
+  items:['<span class="v">마 16:18</span> “내가 이 반석 위에 내 교회를 세우리니” - 교회는 목사도, 장로도, 개척자의 교회도 아니라 <b>예수님의 교회</b>',
+   '<span class="v">행 20:28</span> - 예수님이 <b>자기 피로 값주고 사신 교회</b>이기에 \'내 교회\'라 부르심',
+   '<span class="v">마 16:21</span> - 교회를 세우신 직후 예수님의 수난(십자가)을 예고 → 교회는 십자가와 분리해서 생각할 수 없음'],
+  res:'교회는 예수님의 핏값으로 산 것이므로 온전히 예수님께 속한다'},
+ {n:'두 번째',t:'바른 신앙고백 위에 교회가 세워진다',
+  items:['<span class="v">마 16:18</span>의 \'반석\'은 베드로 개인이 아니라 <b>베드로가 고백한 신앙</b>으로 해석 (가톨릭의 \'베드로=초대교황\' 해석과 구별)',
+   '<span class="v">마 16:16</span> “주는 그리스도시요 살아계신 하나님의 아들이시니이다” - 이 고백 위에 교회가 세워짐',
+   '<b>그리스도</b>(메시야) = 기름부음 받은 자 = 구원자 → 예수님을 <b>구주</b>로 고백',
+   '<b>하나님의 아들</b> = 본래 로마 황제의 칭호 → 예수님이 내 인생의 참된 <b>주인</b>이심을 고백'],
+  res:'교회는 예수님을 구주와 주인으로 고백하는 사람들의 모임'},
+ {n:'세 번째',t:'음부의 권세도 예수님의 교회를 이기지 못한다',
+  items:['<span class="v">마 16:18</span> “음부의 권세가 이기지 못하리라” - 음부의 권세는 죽음의 권세를 의미',
+   '예수님이 십자가에서 죽으시고 부활하심으로 죽음을 이기셨기에 교회도 음부의 권세를 이김',
+   '교회는 핍박과 고난을 받을 수 있으나(초대교회, 2천년 교회사, 현대 선교지) 궁극적으로 패배하지 않음',
+   '요한계시록 2-3장 일곱 교회의 마지막 특징 = <b>이기는 교회</b>'],
+  res:'죽음을 이기신 예수님의 교회는 궁극적으로 패배하지 않는다'},
+ {n:'네 번째',t:'교회는 복음으로 천국 문을 여는 열쇠를 가졌다',
+  items:['<span class="v">마 16:19</span> “내가 천국 열쇠를 네게 주리니... 땅에서 매면 하늘에서도 매일 것이요”',
+   '원어로 \'천국 열쇠들\'(복수) - 베드로 개인이 아니라 신앙고백하는 모든 교회에 주신 것',
+   '<span class="v">마 23:13</span> - 서기관·바리새인은 율법으로 천국문을 가진 듯했으나 실제로는 <b>자신도, 남도</b> 들어가지 못하게 닫아놓음',
+   '천국 문을 여는 유일한 열쇠는 <b>복음이신 예수 그리스도</b>에 대한 믿음'],
+  res:'천국 열쇠를 사용하는 것은 복음을 전하는 것 — <span class="v">행 1:8</span> “땅끝까지 이르러 내 증인이 되리라”'}
+];
+const grid=$('#flipGrid'),dots=$$('#dots i'),flipCount=$('#flipCount');
+CARDS.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='flip rv';b.setAttribute('aria-label',c.t);
+  b.innerHTML=`<div class="inner"><div class="face front"><div><div class="num">${c.n}</div><h3 style="margin-top:12px">${c.t}</h3></div><div class="tap">눌러서 뒤집기 ↻</div></div>
+  <div class="face back"><div class="num">${c.n}</div><ul>${c.items.map(x=>`<li>${x}</li>`).join('')}</ul><div class="res">→ ${c.res}</div></div></div>`;
+  b.onclick=()=>{b.classList.toggle('on');b.dataset.seen=1;const n=$$('.flip[data-seen]').length;
+    $$('#dots i').forEach((d,k)=>d.classList.toggle('on',k<n));flipCount.textContent=n+' / 4 확인'+(n===4?' ✓':'')};
+  grid.appendChild(b);io.observe(b);
+});
+
+/* Step3 map */
+$('#mapGo').onclick=function(){
+  $('#mapBox').classList.add('run');this.textContent='다시 보기';
+  setTimeout(()=>$('#mapFacts').classList.remove('hidden'),1500);
+  const m=$('#mapBox');m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
+};
+$('#vsBtn').onclick=()=>{$('#versus').classList.remove('hidden');$('#versus').scrollIntoView({behavior:'smooth',block:'center'})};
+
+/* scoring */
+const state={fill:{},ox:{}};
+const TOTAL=()=>FILL.length+OX.length;
+function updateScore(){
+  const n=Object.values(state.fill).filter(Boolean).length+Object.values(state.ox).filter(Boolean).length;
+  const answered=Object.keys(state.fill).length+Object.keys(state.ox).length;
+  $('#scoreN').textContent=n;$('#scoreT').textContent=TOTAL();
+  $('#ringFg').style.strokeDashoffset=502-502*(n/TOTAL());
+  let msg='퀴즈를 풀면 여기에 점수가 나타납니다.';
+  if(answered>0&&answered<TOTAL())msg=`${answered} / ${TOTAL()} 문제를 풀었어요. 계속해 보세요!`;
+  if(answered===TOTAL()){const r=n/TOTAL();
+    msg=r===1?'완벽합니다! 예수님의 교회를 온전히 기억하고 계시네요. 🎉':r>=.7?'훌륭해요! 틀린 부분만 카드에서 다시 확인해 보세요.':'괜찮아요. 위의 카드를 다시 뒤집어 보며 한 번 더 도전해 보세요.'}
+  $('#scoreMsg').textContent=msg;
+}
+
+/* Step4 fill */
+const FILL=[
+ {pre:'“주는 ',post:'시요 살아계신 하나님의 아들이시니이다”',ref:'마태복음 16:16',opts:['그리스도','선지자','엘리야'],ans:'그리스도',ex:'예수님을 구원자, 구주로 고백하는 말입니다.'},
+ {pre:'“내가 이 반석 위에 내 ',post:'를 세우리니”',ref:'마태복음 16:18',opts:['나라','교회','성전'],ans:'교회',ex:'교회는 목사나 장로의 것이 아니라 예수님의 교회입니다.'},
+ {pre:'“',post:'의 권세가 이기지 못하리라”',ref:'마태복음 16:18',opts:['세상','음부','사탄'],ans:'음부',ex:'음부의 권세는 사망, 곧 죽음의 권세를 의미합니다.'},
+ {pre:'“내가 ',post:' 열쇠를 네게 주리니”',ref:'마태복음 16:19',opts:['지혜의','율법의','천국'],ans:'천국',ex:'원어로는 복수, ‘천국 열쇠들’입니다.'},
+ {pre:'“땅끝까지 이르러 내 ',post:'이 되리라”',ref:'사도행전 1:8',opts:['종','제자','증인'],ans:'증인',ex:'천국 열쇠를 사용한다는 것은 복음을 전하는 것입니다.'}
+];
+function buildFill(){
+  const L=$('#fillList');L.innerHTML='';state.fill={};
+  FILL.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qcard';
+    d.innerHTML=`<span class="badge">문제 ${i+1} · ${q.ref}</span><div class="qtext">${q.pre}<span class="blank">&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</span>${q.post}</div><div class="opts"></div><div class="fb hidden"></div>`;
+    const opts=$('.opts',d),blank=$('.blank',d),fb=$('.fb',d);
+    shuffle(q.opts).forEach(o=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        const first=!(i in state.fill);
+        if(o===q.ans){
+          if(first)state.fill[i]=true;
+          blank.textContent=o;blank.classList.add('ok');b.classList.add('right');
+          $$('.opt',d).forEach(x=>x.disabled=true);
+          fb.classList.remove('hidden');fb.classList.add('good');fb.innerHTML='<b>정답!</b> '+q.ex;
+        }else{
+          if(first)state.fill[i]=false;
+          b.classList.add('wrong');b.disabled=true;
+        }
+        updateScore();
+      };
+      opts.appendChild(b);
+    });
+    L.appendChild(d);
+  });
+}
+
+/* Step5 order */
+const STEPS=['내 교회, 예수님의 교회','바른 신앙고백이 있는 교회','음부의 권세가 이기지 못하는 교회','천국 열쇠를 가진 교회'];
+let nextIdx=0,miss=0;
+function buildOrder(){
+  nextIdx=0;miss=0;$('#orderFb').classList.add('hidden');
+  const S=$('#slots'),C=$('#chips');S.innerHTML='';C.innerHTML='';
+  STEPS.forEach((s,i)=>{const d=document.createElement('div');d.className='slot';d.innerHTML=`<span class="n">${i+1}</span><span class="t">?</span>`;S.appendChild(d)});
+  shuffle(STEPS.map((s,i)=>({s,i}))).forEach(o=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=o.s;
+    b.onclick=()=>{
+      if(o.i===nextIdx){
+        const slot=S.children[nextIdx];slot.classList.add('fill');$('.t',slot).textContent=o.s;
+        b.classList.add('gone');nextIdx++;
+        if(nextIdx===STEPS.length){const f=$('#orderFb');f.classList.remove('hidden');f.classList.add('good');
+          f.innerHTML=`<b>완성!</b> ${miss===0?'한 번도 틀리지 않았어요. ':'틀린 횟수 '+miss+'번. '}내 교회 → 신앙고백 → 음부의 권세 → 천국 열쇠 순서로 이어졌습니다.`}
+      }else{miss++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}
+    };
+    C.appendChild(b);
+  });
+}
+$('#orderReset').onclick=buildOrder;
+
+/* Step6 OX */
+const OX=[
+ {q:'교회는 처음 교회를 개척한 사람들의 교회이다.',a:false,ex:'교회는 목사의 교회도, 장로의 교회도, 개척자의 교회도 아닌 예수님의 교회입니다.'},
+ {q:'예수님이 \'내 교회\'라 부르시는 이유는 자기 피로 값주고 사신 교회이기 때문이다. (행 20:28)',a:true,ex:'예수님의 핏값으로 사신 교회이기에 교회는 온전히 예수님께 속합니다.'},
+ {q:'개신교는 \'반석\'을 베드로 개인으로 이해한다.',a:false,ex:'개신교는 반석을 베드로 자체가 아니라 베드로가 고백한 신앙고백으로 해석합니다.'},
+ {q:'\'하나님의 아들\'이라는 용어는 원래 로마 황제에게 먼저 붙여졌던 칭호이다.',a:true,ex:'옥타비아누스가 자신을 Divi Filius, 곧 신의 아들이라 불렀습니다.'},
+ {q:'‘음부의 권세’는 죽음의 권세를 의미한다.',a:true,ex:'예수님이 죽음을 이기셨기에 교회도 음부의 권세를 이깁니다.'},
+ {q:'요한계시록 2-3장 일곱 교회의 마지막 특징은 \'이기는 교회\'이다.',a:true,ex:'교회는 핍박과 고난을 받을 수 있으나 궁극적으로 패배하지 않습니다.'},
+ {q:'헬라어 원어에서 \'천국 열쇠\'는 단수이다.',a:false,ex:'원어로는 복수, \'천국 열쇠들\'입니다. 베드로 개인이 아니라 모든 교회에 주신 것입니다.'},
+ {q:'서기관과 바리새인은 천국 문을 열어 많은 사람이 들어가도록 도왔다. (마 23:13)',a:false,ex:'그들은 천국 문을 닫아놓고 자신도, 들어가려는 자도 들어가지 못하게 했습니다.'},
+ {q:'천국 열쇠를 사용한다는 것은 복음을 전하는 것이다.',a:true,ex:'천국 문을 여는 유일한 열쇠는 복음이신 예수 그리스도입니다.'}
+];
+function buildOX(){
+  const L=$('#oxList');L.innerHTML='';state.ox={};
+  OX.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qcard';
+    d.innerHTML=`<span class="badge">문제 ${i+1}</span><div class="qtext">${q.q}</div><div class="ox"><button data-v="1">O</button><button data-v="0">X</button></div><div class="fb hidden"></div>`;
+    const fb=$('.fb',d);
+    $$('.ox button',d).forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v==='1';
+      state.ox[i]=(v===q.a);
+      $$('.ox button',d).forEach(x=>{x.disabled=true;if((x.dataset.v==='1')===q.a)x.classList.add('right')});
+      if(v!==q.a)b.classList.add('wrong');
+      fb.classList.remove('hidden');fb.classList.toggle('good',v===q.a);
+      fb.innerHTML=`<b>${v===q.a?'정답!':'아쉬워요.'}</b> ${q.ex}`;
+      updateScore();
+    });
+    L.appendChild(d);
+  });
+}
+
+function buildAll(){buildFill();buildOrder();buildOX();updateScore()}
+$('#quizReset').onclick=()=>{buildAll();document.getElementById('fill').scrollIntoView({behavior:'smooth'})};
+buildAll();
+
+/* Step8 memo */
+const memo=$('#memo'),saved=$('#saved'),KEY='bridge44-review-memo';let t;
+try{memo.value=localStorage.getItem(KEY)||''}catch(e){}
+memo.addEventListener('input',()=>{
+  try{localStorage.setItem(KEY,memo.value);saved.classList.add('on');clearTimeout(t);t=setTimeout(()=>saved.classList.remove('on'),1500)}catch(e){}
+});
+})();
+</script>
+</body>
+</html>
