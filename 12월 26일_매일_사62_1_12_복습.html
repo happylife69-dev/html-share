@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>찾은 바 된 성읍, 거룩한 이름 · 이사야 62장 설교 복습</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fbfbfd; --bg2:#f5f5f7; --card:#fff; --ink:#1d1d1f; --ink2:#6e6e73; --line:#d2d2d7;
+  --blue:#0071e3; --blue-ink:#0066cc; --rose:#bf2a56; --rose-soft:#fdeef1; --gold:#ffd27a; --green:#157a3c; --red:#c9190b;
+  --ease:cubic-bezier(.28,.11,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:52px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2997ff;outline-offset:3px}
+
+/* 상단 메뉴 */
+nav{position:fixed;inset:0 0 auto;z-index:50;height:52px;display:flex;justify-content:center;background:rgba(251,251,253,.94);border-bottom:1px solid rgba(0,0,0,.08);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav div{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+nav div::-webkit-scrollbar{display:none}
+nav a{display:flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:99px;font-size:14px;color:var(--ink2);text-decoration:none;white-space:nowrap;transition:background .3s,color .3s}
+nav a::before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #a1a1a6;transition:.4s}
+nav a.done::before{background:var(--rose);box-shadow:none}
+nav a.on{background:rgba(0,0,0,.06);color:var(--ink);font-weight:600}
+
+section{padding:120px 22px}
+.in{max-width:980px;margin:0 auto}
+.narrow{max-width:760px}
+.gray{background:var(--bg2)}
+h1{font-size:clamp(40px,7.6vw,84px);line-height:1.1;letter-spacing:-.045em;font-weight:700}
+h2{font-size:clamp(30px,4.8vw,52px);line-height:1.2;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+h3{font-size:clamp(21px,2.6vw,27px);line-height:1.35;letter-spacing:-.025em;font-weight:600}
+.lead{margin-top:16px;font-size:clamp(17px,2vw,21px);color:var(--ink2);max-width:640px}
+.verse{font-size:clamp(19px,2.4vw,24px);line-height:1.65;font-weight:500}
+.ref{display:block;margin-top:12px;font-size:15px;color:var(--ink2);font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:500;transition:background .25s,opacity .25s}
+.btn:hover{background:#0077ed}
+.btn.soft{background:#e8e8ed;color:var(--ink)}
+.btn.soft:hover{background:#dededf}
+.btn:disabled{opacity:.4;cursor:default}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in-view{opacity:1;transform:none}
+.pop{animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+
+/* 1. 이름표 */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 22px 56px;
+  background:#e3e3e7;transition:background 1.4s var(--ease)}
+.hero.half{background:#f3e6e6}
+.hero.full{background:#ffeef0}
+.hero .meta{margin-top:18px;color:#5c5c61;font-size:clamp(15px,1.8vw,19px)}
+.tags{display:flex;justify-content:center;gap:clamp(14px,4vw,48px);margin-top:8px}
+.tag{position:relative;padding-top:70px;width:min(43vw,270px);perspective:1100px;transform-origin:50% 0}
+.tag::before{content:"";position:absolute;top:0;left:50%;width:2px;height:88px;margin-left:-1px;background:#a1a1a6;z-index:2}
+.tag.swing{animation:swing 1.8s var(--ease)}
+@keyframes swing{0%{transform:rotate(0)}20%{transform:rotate(5deg)}45%{transform:rotate(-3.5deg)}70%{transform:rotate(1.6deg)}100%{transform:rotate(0)}}
+.plate{position:relative;display:block;height:clamp(150px,20vw,184px);transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.tag.new .plate{transform:rotateY(180deg)}
+.plate>span{position:absolute;inset:0;border-radius:22px;padding:34px 12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.plate>span::before{content:"";position:absolute;top:13px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(0,0,0,.22)}
+.plate .old{background:#c4c4c9;color:#3a3a3d}
+.plate .fresh{background:var(--rose);color:#fff;transform:rotateY(180deg);box-shadow:0 20px 44px rgba(191,42,86,.28)}
+.plate strong{font-size:clamp(25px,4.2vw,40px);line-height:1.2;letter-spacing:-.04em}
+.plate small{font-size:clamp(14px,1.6vw,16px);line-height:1.4}
+.hint{min-height:3.4em;margin-top:28px;font-size:clamp(17px,2vw,20px);max-width:660px;color:#3a3a3d}
+
+.truth{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.ask{margin-top:88px;padding:44px;border-radius:28px;background:var(--rose-soft)}
+.ask .btn{margin-top:22px}
+.ask .ans{margin-top:20px;font-size:clamp(18px,2.2vw,22px);font-weight:600;color:var(--rose)}
+.identity{margin-top:96px;font-size:clamp(23px,3.5vw,38px);line-height:1.42;letter-spacing:-.035em;font-weight:700;text-wrap:pretty}
+
+/* 2. 파수꾼 */
+.night{background:#0b0e1c;color:#f5f5f7}
+.night .lead,.night .ref{color:#a9adbf}
+.scene{position:relative;margin-top:48px;height:clamp(300px,42vw,400px);border-radius:28px;overflow:hidden;background:linear-gradient(#10142a,#232a4d)}
+.dawn{position:absolute;inset:0;background:linear-gradient(#3c4a86 0%,#c9788a 52%,#ffc98a 88%);opacity:0;transition:opacity 1.2s var(--ease)}
+.stars{position:absolute;inset:0;transition:opacity 1.2s;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 24% 34%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 12%,#fff,transparent),
+  radial-gradient(1px 1px at 47% 28%,#fff,transparent),radial-gradient(1.5px 1.5px at 61% 16%,#fff,transparent),radial-gradient(1px 1px at 72% 32%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 83% 11%,#fff,transparent),radial-gradient(1px 1px at 92% 27%,#fff,transparent)}
+.wall{position:absolute;inset:auto 0 0;height:32%;background:#171a2b}
+.wall::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:repeating-linear-gradient(90deg,#171a2b 0 30px,transparent 30px 50px)}
+.watch{position:absolute;inset:auto 0 calc(32% - 2px);display:flex;justify-content:space-around;padding:0 2%}
+.watch button{width:19%;max-width:120px;height:150px;display:flex;align-items:flex-end;justify-content:center;border-radius:16px}
+.watch svg{width:74px;height:118px;overflow:visible}
+.watch .man{fill:#171a2b}
+.watch .pole{stroke:#171a2b;stroke-width:3;stroke-linecap:round}
+.watch .glow{fill:url(#lampGlow);opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:.8s var(--ease)}
+.watch .lamp{fill:#565c7d;transition:fill .5s}
+.watch .lit .lamp{fill:#fff0c9}
+.watch .lit .glow{opacity:.95;transform:none}
+.watch button:not(.lit):hover .lamp{fill:#8a90b3}
+.say{margin-top:28px;min-height:190px}
+.say h3{color:var(--gold)}
+.say p{margin-top:10px;font-size:clamp(18px,2.2vw,22px);line-height:1.6}
+.pray{margin-top:40px;padding-top:44px;border-top:1px solid #2c3150}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.pray .chips button{min-height:48px;padding:10px 20px;border-radius:99px;background:#1c2140;transition:background .3s,color .3s}
+.pray .chips button[aria-pressed=true]{background:var(--gold);color:#2b1d00;font-weight:600}
+
+/* 3. 길 */
+.road{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.road svg.map{width:100%;height:auto;border-radius:28px;display:block}
+.stone{cursor:pointer;transition:transform 1s var(--ease),opacity .9s .15s;transform-box:fill-box;transform-origin:center}
+.stone.gone{opacity:0;pointer-events:none}
+.stone.gone.l{transform:translateX(-240px) rotate(-200deg)}
+.stone.gone.r{transform:translateX(240px) rotate(200deg)}
+.stone:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+.stone:hover .s1{fill:#77716c}
+#flag{transform:translateY(74px);transition:transform 1.4s var(--ease)}
+.clear #flag{transform:none}
+.goer{opacity:0}
+.come .god{animation:come 3.4s var(--ease) forwards}
+.back .folk{animation:back 3.8s var(--ease) forwards}
+@keyframes come{0%{opacity:0;transform:translate(300px,168px) scale(.12)}20%{opacity:1}100%{opacity:1;transform:translate(300px,378px) scale(1)}}
+@keyframes back{0%{opacity:0;transform:translate(300px,430px) scale(1)}15%{opacity:1}88%{opacity:1}100%{opacity:.9;transform:translate(300px,186px) scale(.2)}}
+.orders{list-style:none}
+.orders li{padding:13px 0;border-bottom:1px solid var(--line);font-size:19px;color:#737378;transition:color .5s}
+.orders li.on{color:var(--ink);font-weight:600}
+.seg{display:flex;background:#e8e8ed;border-radius:14px;padding:3px}
+.seg button{flex:1;min-height:44px;border-radius:11px;font-weight:500;transition:.3s}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);font-weight:600}
+.cmp{margin-top:22px;min-height:190px}
+.cmp p+p{margin-top:12px;color:var(--ink2)}
+.concl{margin-top:72px}
+.concl p{margin-top:20px}
+
+/* 4. 네 이름 */
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.nm{height:290px;perspective:1200px;border-radius:26px;text-align:left}
+.nm>span{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.nm.on>span{transform:rotateY(180deg)}
+.nm .f{position:absolute;inset:0;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.nm .a{background:var(--card);box-shadow:0 6px 26px rgba(0,0,0,.07);font-size:clamp(23px,2.4vw,28px);line-height:1.3;font-weight:700;letter-spacing:-.035em}
+.nm .b{background:var(--rose);color:#fff;transform:rotateY(180deg);font-size:18px;line-height:1.55;font-weight:500}
+.derusha{margin-top:104px;display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.heb{font-family:"SBL Hebrew","Arial Hebrew","Times New Roman",serif;font-size:clamp(84px,14vw,156px);line-height:1.25;color:var(--rose);text-align:center;letter-spacing:0}
+.heb span{display:block;font:500 18px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink2)}
+.duo{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.after{margin-top:24px}
+.after p+p{margin-top:14px}
+
+/* 5. 빈칸 · 6. 퀴즈 */
+.panel{margin-top:44px;background:var(--card);border-radius:28px;padding:clamp(26px,5vw,52px);box-shadow:0 8px 36px rgba(0,0,0,.07)}
+.steps{display:flex;gap:6px;margin-bottom:32px}
+.steps i{flex:1;height:4px;border-radius:4px;background:#e2e2e6;transition:background .4s}
+.steps i.ok{background:var(--rose)}
+.steps i.now{background:#a1a1a6}
+.sent{font-size:clamp(21px,3vw,31px);line-height:1.62;letter-spacing:-.03em;font-weight:600;min-height:5em}
+.gap{display:inline-block;min-width:3.4em;padding:0 .3em;margin:0 .1em;border-bottom:3px solid var(--line);text-align:center;color:var(--rose);line-height:1.35}
+.gap.cur{border-color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.opts button{min-height:50px;padding:10px 24px;border-radius:99px;background:#f0f0f3;font-weight:500;font-size:18px;transition:background .25s,opacity .25s}
+.opts button:hover:not(:disabled){background:#e4e4e8}
+.opts button:disabled{opacity:.35;cursor:default}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;min-height:48px}
+.foot p{color:var(--ink2);font-size:16px}
+.q{display:grid;gap:12px;margin-top:26px}
+.q button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:14px 20px;border-radius:16px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);transition:.25s}
+.q button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--blue)}
+.q button:disabled{cursor:default}
+.q .right{box-shadow:inset 0 0 0 2px var(--green);background:#eef8f1;font-weight:600}
+.q .right::after{content:"정답";color:var(--green);font-size:15px;white-space:nowrap}
+.q .wrong{box-shadow:inset 0 0 0 2px var(--red);background:#fdf0ef}
+.q .wrong::after{content:"선택";color:var(--red);font-size:15px;white-space:nowrap}
+.why{margin-top:22px;padding:20px 22px;border-radius:16px;background:var(--bg2)}
+.score{text-align:center}
+.score strong{display:block;font-size:clamp(68px,12vw,120px);line-height:1.1;letter-spacing:-.05em;color:var(--rose)}
+.score .btn{margin-top:26px}
+
+/* 7. 오늘 */
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.pick button{min-height:50px;padding:10px 22px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;transition:.3s}
+.pick button[aria-pressed=true]{background:var(--rose);color:#fff;box-shadow:none}
+.today{display:grid;grid-template-columns:300px 1fr;gap:52px;margin-top:24px;align-items:start}
+.today .tag{width:100%;padding-top:56px}
+.today .tag::before{height:74px}
+.mine{position:relative;min-height:210px;border-radius:24px;padding:44px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:#c4c4c9;color:#3a3a3d;transition:background .8s,color .8s}
+.mine::before{content:"";position:absolute;top:13px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(0,0,0,.22)}
+.mine.set{background:var(--rose);color:#fff}
+.mine strong{font-size:29px;line-height:1.3;letter-spacing:-.035em}
+.memo{padding-top:56px}
+.memo label{display:block;font-weight:600;font-size:19px}
+textarea{display:block;width:100%;min-height:170px;margin-top:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:#fff;line-height:1.65;resize:vertical}
+textarea::placeholder{color:#77777c}
+.memo .foot{margin-top:14px}
+.end{background:var(--rose);color:#fff;text-align:center}
+.end p{margin:32px auto 0;max-width:700px;font-size:clamp(18px,2.2vw,22px)}
+
+@media(max-width:860px){
+  section{padding:88px 22px}
+  .hero{padding:84px 16px 44px}
+  .truth,.road,.derusha,.today{grid-template-columns:1fr;gap:36px}
+  .names{grid-template-columns:1fr 1fr;gap:12px}
+  .nm{height:226px}.nm .f{padding:20px}.nm .b{font-size:16.5px}
+  .ask{padding:30px 24px}
+  .today .tag{max-width:300px;margin:0 auto}.memo{padding-top:0}
+  .derusha{margin-top:80px}
+  .road svg.map{position:sticky;top:64px;z-index:2;box-shadow:0 0 0 12px var(--bg)}
+  nav{justify-content:flex-start}
+  .watch svg{width:58px;height:92px}
+  .foot{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="복습 순서"><div>
+  <a href="#name">새 이름</a><a href="#watch">파수꾼</a><a href="#road">길</a><a href="#four">네 이름</a><a href="#fill">빈칸</a><a href="#quiz">퀴즈</a><a href="#today">오늘</a>
+</div></nav>
+
+<main>
+<div id="name">
+<section class="hero" id="hero">
+  <h1>찾은 바 된 성읍,<br>거룩한 이름</h1>
+  <p class="meta">이사야 62장 1–12절 · 찬송 620장(여기에 모인 우리)</p>
+  <div class="tags">
+    <button class="tag" data-i="0" aria-label="옛 이름 버림받은 자. 눌러서 새 이름 보기">
+      <span class="plate"><span class="old"><strong>버림받은 자</strong></span><span class="fresh"><strong>헵시바</strong><small>나의 기쁨이 그녀에게 있다</small></span></span>
+    </button>
+    <button class="tag" data-i="1" aria-label="옛 이름 황무지. 눌러서 새 이름 보기">
+      <span class="plate"><span class="old"><strong>황무지</strong></span><span class="fresh"><strong>쁄라</strong><small>결혼한 여인</small></span></span>
+    </button>
+  </div>
+  <p class="hint" id="heroHint" aria-live="polite">시온이 불리던 두 이름입니다. 이름표를 눌러 보세요.</p>
+</section>
+
+<section>
+  <div class="in">
+    <h2 class="rv" data-src>그 이름은 시온이 스스로 정하는 이름이 아니라 여호와의 입으로 정하시는 이름입니다.</h2>
+    <div class="truth">
+      <p class="verse rv"><span data-src>이방 나라들이 네 공의를, 뭇 왕이 다 네 영광을 볼 것이요 너는 여호와의 입으로 정하실 새 이름으로 일컬음이 될 것이며</span> <span data-v3>너는 또 여호와의 손의 아름다운 관, 네 하나님의 손의 왕관이 될 것이라</span><span class="ref">이사야 62장 2–3절</span></p>
+      <p class="verse rv"><span data-src>마치 청년이 처녀와 결혼함 같이 네 아들들이 너를 취하겠고 신랑이 신부를 기뻐함 같이 네 하나님이 너를 기뻐하시리라</span><span class="ref">이사야 62장 5절</span></p>
+    </div>
+    <div class="ask rv">
+      <h3 data-src>죄로 인해 심판받았던 백성이 어떻게 거룩하신 하나님의 기쁨이 될 수 있습니까?</h3>
+      <button class="btn" id="askBtn">답 보기</button>
+      <p class="ans" id="askAns" hidden data-src>그 근거는 이사야 53장에서 여호와의 종이 이루신 대속의 사역 때문입니다.</p>
+    </div>
+    <p class="identity rv" data-src>하나님의 사랑을 받을 만한 사람이 되었기 때문에 사랑받는 것이 아니라, 하나님의 사랑을 받았기 때문에 새로운 이름으로, 새로운 사람으로 살아갈 수 있는 것입니다.</p>
+  </div>
+</section>
+</div>
+
+<section class="night" id="watch">
+  <div class="in">
+    <h2 class="rv">파수꾼의 등불을 켜 보세요</h2>
+    <p class="lead rv">성벽 위에 파수꾼 다섯이 서 있습니다. 한 사람씩 누르면 기도에 대한 말씀이 하나씩 밝혀집니다.</p>
+    <div class="scene">
+      <div class="stars" id="stars"></div><div class="dawn" id="dawn"></div>
+      <div class="watch" id="lamps"></div><div class="wall"></div>
+    </div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="pray" id="pray" hidden>
+      <h3 data-src>하나님의 약속이 확실하기 때문에 더욱 간절하게 기도하는 것입니다.</h3>
+      <p class="lead">잠시 멈추고, 기도한 제목을 눌러 표시해 보세요.</p>
+      <div class="chips">
+        <button aria-pressed="false" data-src>자녀들의 구원을 위해</button><button aria-pressed="false" data-src>교회의 거룩함을 위해</button><button aria-pressed="false" data-src>복음이 열방에 전파되기 위해</button><button aria-pressed="false" data-src>하나님의 나라가 이루어지기 위해</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="road">
+  <div class="in">
+    <h2 class="rv">돌을 치우고 길을 여세요</h2>
+    <p class="lead rv">길 위의 돌을 누르면 10절의 명령이 하나씩 나타납니다. 다 치우면 이사야 40장과 62장의 길을 비교할 수 있습니다.</p>
+    <div class="road">
+      <svg class="map" id="map" viewBox="0 0 600 470" role="group" aria-label="성문으로 이어지는 길">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cfe3f7"/><stop offset="1" stop-color="#fdeedd"/></linearGradient>
+          <radialGradient id="lt"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffe9ae" stop-opacity=".95"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lampGlow"><stop stop-color="#ffe2a0" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".4"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+          <clipPath id="fc"><rect x="380" y="40" width="80" height="116"/></clipPath>
+        </defs>
+        <rect width="600" height="470" fill="url(#sky)"/>
+        <path d="M0 176Q120 120 250 160T600 140V470H0Z" fill="#d9c7a6"/>
+        <path d="M0 220Q180 168 330 196T600 190V470H0Z" fill="#e6d6b7"/>
+        <g clip-path="url(#fc)"><g id="flag"><path d="M396 156V82" stroke="#6b5a44" stroke-width="4"/><path d="M398 84H446L434 98L446 112H398Z" fill="#bf2a56"/></g></g>
+        <path d="M206 176V108H218V98H230V108H242V98H254V108H346V98H358V108H370V98H382V108H394V176Z" fill="#b59a72"/>
+        <path d="M278 178V146A22 22 0 0 1 322 146V178Z" fill="#6b5a44"/>
+        <path d="M280 176H320L500 470H100Z" fill="#fbf5e8"/>
+        <g class="goer god"><circle r="96" fill="url(#lt)"/></g>
+        <g class="goer folk" fill="#8d3150">
+          <g id="p1"><circle cy="-30" r="10"/><path d="M-13 14Q-13 -17 0 -17T13 14Z"/></g>
+          <use href="#p1" x="-38" y="12"/><use href="#p1" x="38" y="10"/><use href="#p1" x="-72" y="-6"/><use href="#p1" x="70" y="-8"/>
+        </g>
+        <g id="stones"></g>
+      </svg>
+      <div>
+        <ol class="orders" id="orders" aria-live="polite">
+          <li data-src>성문으로 나아가라</li><li data-src>길을 닦으라</li><li data-src>큰 길을 수축하라</li><li data-src>돌을 제거하라</li><li data-src>만민을 위하여 기치를 들라</li>
+        </ol>
+        <div id="cmpBox" hidden>
+          <div class="seg"><button data-w="40" aria-pressed="false">이사야 40장</button><button data-w="62" aria-pressed="false">이사야 62장</button></div>
+          <div class="cmp" id="cmp" aria-live="polite"><p>길이 열렸습니다. 두 장을 번갈아 눌러, 같은 길을 누가 지나가는지 보세요.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="concl" id="concl" hidden>
+      <h2 data-src>하나님께서 오시는 길은 자기 백성이 돌아오는 구원의 길이 되는 것입니다.</h2>
+      <p class="lead" data-src>이러한 약속은 예수 그리스도의 오심을 통해 성취됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gray" id="four">
+  <div class="in">
+    <h2 class="rv">12절의 네 가지 이름</h2>
+    <p class="lead rv">뜻을 먼저 떠올려 본 다음 카드를 뒤집어 확인하세요.</p>
+    <div class="names" id="names"></div>
+    <div class="derusha">
+      <p class="heb rv" lang="he">דְּרוּשָׁה<span lang="ko">데루샤, 찾은 바 된 자</span></p>
+      <div class="rv">
+        <h3>누가 누구를 찾았습니까?</h3>
+        <div class="duo" id="duo"><button class="btn soft" data-ok="0">시온이 하나님을</button><button class="btn soft" data-ok="1">하나님이 시온을</button></div>
+        <div class="after" id="duoOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fill">
+  <div class="in narrow">
+    <h2 class="rv">그 문장, 기억나시나요?</h2>
+    <p class="lead rv">파란 밑줄 자리에 들어갈 말을 골라 보세요.</p>
+    <div class="panel" id="fillBox"></div>
+  </div>
+</section>
+
+<section class="gray" id="quiz">
+  <div class="in narrow">
+    <h2 class="rv">여덟 문제로 점검하기</h2>
+    <p class="lead rv">답을 고르면 설교의 해당 대목이 함께 나옵니다.</p>
+    <div class="panel" id="quizBox"></div>
+  </div>
+</section>
+
+<section id="today" style="background:var(--rose-soft)">
+  <div class="in">
+    <h2 class="rv">오늘 붙들 이름을 고르세요</h2>
+    <p class="lead rv">하나님이 부르시는 이름 가운데 오늘 가장 마음에 남는 하나를 골라 보세요.</p>
+    <div class="pick" id="pick"></div>
+    <div class="today">
+      <div class="tag" id="myTag"><div class="mine" id="mine" aria-live="polite"><strong>아직 비어 있습니다</strong></div></div>
+      <div class="memo">
+        <label for="memo">이 이름으로 오늘을 산다면, 무엇이 달라질까요?</label>
+        <textarea id="memo" placeholder="떠오르는 생각이나 기도를 적어 보세요."></textarea>
+        <div class="foot"><p id="saved">이 기기의 브라우저에만 저장됩니다.</p><button class="btn" id="copy">메모 복사</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="in">
+    <h2 class="rv" data-src>세상이 우리를 어떠한 이름으로 부르든지 하나님께서 우리를 어떠한 이름으로 부르시는지를 기억하시기 바랍니다.</h2>
+    <p class="rv" data-src>오늘 하루도 이러한 이름, 정체성을 기억하며 하나님의 약속을 붙들고, 주님과 동행하는 저와 여러분 되시기 바랍니다.</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const src = s => s;              // 설교 원고를 그대로 옮긴 문장 표시
+const links = $$('nav a');
+const done = id => $(`nav a[href="#${id}"]`).classList.add('done');
+const pop = el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* 등장 효과와 메뉴 표시 */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), {threshold: .12});
+  $$('.rv').forEach(e => io.observe(e));
+  const no = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => {
+    const on = a.hash === '#' + e.target.id; a.classList.toggle('on', on);
+    if (on) { const b = a.parentNode; b.scrollTo({left: a.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth'}); }
+  }); }), {rootMargin: '-45% 0px -50% 0px'});
+  links.forEach(a => no.observe($(a.hash)));
+} else $$('.rv').forEach(e => e.classList.add('in-view'));
+
+/* 1. 이름표 */
+const meaning = [src('헵시바는 ‘나의 기쁨이 그녀에게 있다’라는 의미입니다.'), src('쁄라는 ‘결혼한 여인’이라는 의미입니다.')];
+const fresh = ['헵시바', '쁄라'];
+$$('.hero .tag').forEach(t => t.onclick = () => {
+  const i = +t.dataset.i;
+  t.classList.add('new'); t.classList.remove('swing'); void t.offsetWidth; t.classList.add('swing');
+  t.setAttribute('aria-label', '새 이름 ' + fresh[i]);
+  const n = $$('.hero .tag.new').length;
+  $('#hero').classList.toggle('half', n === 1); $('#hero').classList.toggle('full', n === 2);
+  $('#heroHint').textContent = n === 2
+    ? src('버림받았던 여인이 다시 사랑받는 여인이 되고, 황폐했던 땅이 다시 언약적 사랑을 누리는 땅이 될 것이라는 의미입니다.')
+    : meaning[i];
+  pop($('#heroHint'));
+  if (n === 2) done('name');
+});
+$('#askBtn').onclick = e => { $('#askAns').hidden = false; pop($('#askAns')); e.target.hidden = true; };
+
+/* 2. 파수꾼 */
+const watch = [
+  ['쉬지 않으시는 하나님, 쉬지 않는 파수꾼', src('하나님의 구원 의지가 파수꾼들의 기도로 이어지는 것입니다.'), '이사야 62장 1절, 6–7절'],
+  ['여호와로 기억하시게 하는 자들', src('하나님께서 약속하신 말씀을 기억하며 그 약속의 성취를 간구하는 사람들을 의미합니다.'), '이사야 62장 6절'],
+  ['하나님께서 기억하신다는 것', src('잊어버렸던 것을 다시 생각하신다는 의미가 아니라, 자신이 세우신 언약에 따라 행동하신다는 의미입니다.'), '출애굽기 2장 24절'],
+  ['오른손과 능력의 팔로 하신 맹세', src('하나님께서 친히 맹세하셨다는 것은 그 약속을 반드시 이루어 주실 것을 의미합니다.'), '이사야 62장 8–9절'],
+  ['반드시 이루실 일인데 왜 기도합니까?', src('하나님께서는 자신의 뜻을 정하실 뿐만 아니라 그 뜻을 이루시는 수단도 정하셨기 때문입니다.'), '“나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다”']
+];
+$('#say').innerHTML = '<p>아직 어두운 밤입니다. 아무 파수꾼이나 눌러 보세요.</p>';
+watch.forEach((w, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', `파수꾼 ${i + 1}의 등불 켜기`);
+  b.innerHTML = '<svg viewBox="0 0 74 118" aria-hidden="true"><circle class="glow" cx="58" cy="34" r="56"/><path class="pole" d="M58 24V118"/><circle class="man" cx="28" cy="42" r="11"/><path class="man" d="M8 118Q8 56 28 56T46 72L59 62L61 68L47 84L48 118Z"/><circle class="lamp" cx="58" cy="34" r="9"/></svg>';
+  b.onclick = () => {
+    b.classList.add('lit'); b.setAttribute('aria-label', `파수꾼 ${i + 1}, 켜짐: ${w[0]}`);
+    const n = $$('#lamps .lit').length;
+    $('#dawn').style.opacity = n / 5; $('#stars').style.opacity = 1 - n / 5;
+    $('#say').innerHTML = `<h3>${w[0]}</h3><p>${w[1]}</p><span class="ref">${w[2]}</span>`; pop($('#say'));
+    if (n === 5 && $('#pray').hidden) { $('#pray').hidden = false; pop($('#pray')); done('watch'); }
+  };
+  $('#lamps').append(b);
+});
+$$('#pray .chips button').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+
+/* 3. 길 */
+const NS = 'http://www.w3.org/2000/svg';
+[[306, 212, .62], [264, 258, .78], [344, 306, .92], [236, 362, 1.1], [366, 420, 1.25]].forEach(([x, y, s], i) => {
+  const pos = document.createElementNS(NS, 'g'), g = document.createElementNS(NS, 'g');
+  pos.setAttribute('transform', `translate(${x} ${y})`);
+  g.setAttribute('class', 'stone ' + (i % 2 ? 'l' : 'r'));
+  g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', `돌 ${i + 1} 치우기`);
+  g.innerHTML = `<rect x="-56" y="-25" width="112" height="50" fill="transparent"/><g transform="scale(${s})"><path class="s1" d="M-40 18Q-46 -6 -22 -20T20 -20Q44 -10 40 18Z" fill="#8d8680"/><path d="M-22 -20Q0 -30 20 -20L8 -4L-18 -2Z" fill="#aaa39c"/></g>`;
+  const clear = () => {
+    if (g.classList.contains('gone')) return;
+    g.classList.add('gone'); g.setAttribute('tabindex', '-1'); g.setAttribute('aria-hidden', 'true');
+    const n = $$('.stone.gone').length; $$('#orders li')[n - 1].classList.add('on');
+    if (n === 5) { $('#map').classList.add('clear'); setTimeout(() => { $('#cmpBox').hidden = false; $('#cmpBox').style.marginTop = '32px'; pop($('#cmpBox')); }, 700); }
+  };
+  g.onclick = clear;
+  g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clear(); } };
+  pos.append(g); $('#stones').append(pos);
+});
+const way = {
+  40: ['come', src('이사야 40장은 하나님께서 자기 백성을 구원하시기 위해 오시는 길을 예비하라고 말씀하고 있고,'), src('너희는 광야에서 여호와의 길을 예비하라 사막에서 우리 하나님의 대로를 평탄하게 하라.'), '40장 3절'],
+  62: ['back', src('오늘 본문에서는 구원받은 백성이 돌아올 길을 준비하고 만민을 향하여 기치를 들라고 말씀하십니다.'), src('백성이 올 길을 닦으라 큰 길을 수축하고 수축하라 돌을 제하라 만민을 위하여 기치를 들라'), '62장 10절']
+};
+const seen = new Set();
+$$('.seg button').forEach(b => b.onclick = () => {
+  const w = way[b.dataset.w], m = $('#map');
+  $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  m.classList.remove('come', 'back'); void m.getBoundingClientRect(); m.classList.add(w[0]);
+  $('#cmp').innerHTML = `<p><strong>${w[1]}</strong></p><p>“${w[2]}” (${w[3]})</p>`; pop($('#cmp'));
+  seen.add(w[0]);
+  if (seen.size === 2 && $('#concl').hidden) { $('#concl').hidden = false; pop($('#concl')); done('road'); }
+});
+
+/* 4. 네 이름 */
+[['거룩한 백성', src('하나님께 속하도록 구별된 사람들입니다.')],
+ ['여호와께서 구속하신 자', src('하나님께서 속량하여, 값을 지불하여 자신의 소유로 삼은 사람들입니다.')],
+ ['찾은 바 된 자', src('하나님께서 친히 찾아 주신 사람들입니다.')],
+ ['버림받지 아니한 성읍', src('하나님의 언약적 사랑 안에 있는 공동체입니다.')]].forEach(([n, m]) => {
+  const b = document.createElement('button'); b.className = 'nm'; b.setAttribute('aria-label', n + ', 뒤집어서 뜻 보기');
+  b.innerHTML = `<span><span class="f a">${n}</span><span class="f b">${m}</span></span>`;
+  b.onclick = () => {
+    const on = b.classList.toggle('on'); if (on) b.dataset.seen = 1;
+    b.setAttribute('aria-label', on ? `${n}: ${m}` : n + ', 뒤집어서 뜻 보기'); four();
+  };
+  $('#names').append(b);
+});
+let found = false;
+const four = () => { if (found && $$('.nm[data-seen]').length === 4) done('four'); };
+$$('#duo button').forEach(b => b.onclick = () => {
+  const ok = b.dataset.ok === '1';
+  if (!ok) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+  $('#duoOut').innerHTML = ok
+    ? `<p><strong>${src('시온이 하나님을 찾아낸 것이 아니라, 하나님께서 시온을 찾아 주셨다는 의미입니다.')}</strong></p><p>“${src('인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라.')}”<span class="ref">누가복음 19장 10절</span></p>`
+    : '<p>이 말은 ‘찾다’의 수동형입니다. 찾은 쪽이 아니라 찾아진 쪽이 누구인지 다시 생각해 보세요.</p>';
+  pop($('#duoOut'));
+  if (ok) { found = true; $$('#duo button').forEach(x => x.disabled = true); b.style.opacity = 1; four(); }
+});
+
+/* 5. 빈칸 */
+const fills = [
+  [src('우리의 정체성은 우리의 과거나, 우리의 행동이 결정하는 것이 아니라 하나님께서 그리스도 안에서 우리에게 주신 [이름]이 결정합니다.'), ['사명', '은사']],
+  [src('하나님의 사랑을 받을 만한 사람이 되었기 때문에 사랑받는 것이 아니라, 하나님의 사랑을 [받았기] 때문에 새로운 이름으로, 새로운 사람으로 살아갈 수 있는 것입니다.'), ['구했기', '갚았기']],
+  [src('우리는 하나님의 약속이 [불확실]하기 때문에 기도하는 것이 아닙니다. 하나님의 약속이 [확실]하기 때문에 더욱 간절하게 기도하는 것입니다.'), ['막연']],
+  [src('하나님께서 오시는 길은 자기 백성이 돌아오는 [구원]의 길이 되는 것입니다.'), ['고난', '심판']],
+  [src('시온이 하나님을 찾아낸 것이 아니라, [하나님]께서 [시온]을 찾아 주셨다는 의미입니다.'), ['열방']]
+];
+let fi = 0;
+function drawFill() {
+  const box = $('#fillBox');
+  if (fi === fills.length) {
+    box.innerHTML = '<div class="score"><h3>다섯 문장을 모두 완성했습니다</h3><button class="btn soft">다시 채우기</button></div>';
+    box.querySelector('button').onclick = () => { fi = 0; drawFill(); };
+    pop(box.firstChild); done('fill'); return;
+  }
+  const [t, extra] = fills[fi], ans = [...t.matchAll(/\[(.+?)\]/g)].map(m => m[1]); let k = 0;
+  box.innerHTML = `<div class="steps">${fills.map((_, i) => `<i class="${i < fi ? 'ok' : i === fi ? 'now' : ''}"></i>`).join('')}</div>
+    <p class="sent">${t.replace(/\[.+?\]/g, '<span class="gap">&nbsp;</span>')}</p>
+    <div class="opts">${shuffle([...ans, ...extra]).map(o => `<button>${o}</button>`).join('')}</div>
+    <div class="foot"><p aria-live="polite"></p><button class="btn" disabled>${fi < fills.length - 1 ? '다음 문장' : '마치기'}</button></div>`;
+  const gaps = [...box.querySelectorAll('.gap')], msg = box.querySelector('.foot p'), next = box.querySelector('.foot button');
+  gaps[0].classList.add('cur'); pop(box.querySelector('.sent'));
+  box.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+    if (b.textContent !== ans[k]) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); msg.textContent = '다시 한번 떠올려 보세요.'; return; }
+    gaps[k].textContent = ans[k]; gaps[k].classList.remove('cur'); b.disabled = true; k++;
+    if (k < ans.length) { gaps[k].classList.add('cur'); msg.textContent = '한 자리 더 남았습니다.'; }
+    else { msg.textContent = '맞습니다. 소리 내어 한 번 읽어 보세요.'; box.querySelectorAll('.opts button').forEach(x => x.disabled = true); box.querySelectorAll('.steps i')[fi].className = 'ok'; next.disabled = false; }
+  });
+  next.onclick = () => { fi++; drawFill(); };
+}
+drawFill();
+
+/* 6. 퀴즈: 보기의 첫 번째가 정답이며 화면에서는 섞여 나옵니다 */
+const quiz = [
+  ['성경에서 이름은 무엇을 나타냅니까?', ['그 사람의 정체성과 존재의 의미', '그 사람이 태어난 지역과 가문', '다른 사람과 구별하는 호칭일 뿐', '부모가 자녀에게 거는 기대'], src('이름은 그 사람의 정체성과 그 사람의 존재의 의미를 나타냅니다.')],
+  ['‘헵시바’는 무슨 뜻입니까?', ['나의 기쁨이 그녀에게 있다', '결혼한 여인', '하나님께 속하도록 구별된 백성', '친히 찾아 주신 사람'], src('헵시바는 ‘나의 기쁨이 그녀에게 있다’라는 의미입니다.')],
+  ['심판받았던 시온이 하나님의 기쁨이 될 수 있는 근거는 무엇입니까?', ['여호와의 종이 이루신 대속의 사역', '시온이 스스로 회복한 의로움', '파수꾼들이 쉬지 않고 드린 기도', '열방이 시온에게 보인 존경'], src('그 근거는 이사야 53장에서 여호와의 종이 이루신 대속의 사역 때문입니다.')],
+  ['하나님께서 언약을 ‘기억하신다’는 것은 무슨 의미입니까?', ['세우신 언약에 따라 행동하신다', '잊으셨던 것을 다시 떠올리신다', '새로운 계획을 만들어 내신다', '지난 잘못을 하나하나 헤아리신다'], src('잊어버렸던 것을 다시 생각하신다는 의미가 아니라, 자신이 세우신 언약에 따라 행동하신다는 의미입니다.')],
+  ['하나님께서 반드시 이루실 일인데 왜 기도해야 합니까?', ['기도를 뜻을 이루시는 수단으로 쓰시기 때문에', '기도해야 비로소 약속이 확실해지기 때문에', '기도하지 않으면 약속을 잊으시기 때문에', '기도로 하나님의 뜻을 바꿀 수 있기 때문에'], src('자기 백성의 기도를 그 뜻을 이루시는 은혜의 수단으로 사용하십니다.')],
+  ['이사야 62장 10절은 어떤 길을 준비하라고 합니까?', ['구원받은 백성이 돌아올 길', '백성이 이방 나라로 떠날 길', '성전에 제물을 나를 길', '왕의 군대가 싸우러 나갈 길'], src('오늘 본문에서는 구원받은 백성이 돌아올 길을 준비하고 만민을 향하여 기치를 들라고 말씀하십니다.')],
+  ['‘데루샤’가 수동형이라는 사실은 무엇을 알려 줍니까?', ['하나님께서 시온을 찾아 주셨다', '시온이 하나님을 찾아냈다', '열방이 시온을 찾아왔다', '시온이 잃은 땅을 되찾았다'], src('시온이 하나님을 찾아낸 것이 아니라, 하나님께서 시온을 찾아 주셨다는 의미입니다.')],
+  ['다음 중 12절의 네 가지 이름이 아닌 것은 무엇입니까?', ['헵시바', '거룩한 백성', '여호와께서 구속하신 자', '찾은 바 된 자'], '헵시바는 4절에 나오는 이름입니다. 12절의 나머지 한 이름은 ‘버림받지 아니한 성읍’입니다.']
+];
+let qi = 0, score = 0;
+function drawQuiz() {
+  const box = $('#quizBox');
+  if (qi === quiz.length) {
+    box.innerHTML = `<div class="score"><strong>${score}/${quiz.length}</strong><p>${score === quiz.length ? '모두 맞히셨습니다.' : '틀린 문제는 설교 대목을 떠올리며 한 번 더 풀어 보세요.'}</p><button class="btn soft">다시 풀기</button></div>`;
+    box.querySelector('button').onclick = () => { qi = score = 0; drawQuiz(); };
+    pop(box.firstChild); done('quiz'); return;
+  }
+  const [t, o, why] = quiz[qi];
+  box.innerHTML = `<div class="steps">${quiz.map((_, i) => `<i class="${i < qi ? 'ok' : i === qi ? 'now' : ''}"></i>`).join('')}</div>
+    <h3>${t}</h3><div class="q">${shuffle(o).map(x => `<button>${x}</button>`).join('')}</div><div aria-live="polite"></div>`;
+  pop(box.querySelector('h3'));
+  const bs = [...box.querySelectorAll('.q button')];
+  bs.forEach(b => b.onclick = () => {
+    const ok = b.textContent === o[0]; if (ok) score++; else b.classList.add('wrong');
+    bs.forEach(x => { x.disabled = true; if (x.textContent === o[0]) x.classList.add('right'); });
+    box.querySelectorAll('.steps i')[qi].className = 'ok';
+    const out = box.lastElementChild;
+    out.innerHTML = `<p class="why">${why}</p><div class="foot"><p>${ok ? '맞았습니다.' : '아쉽습니다.'}</p><button class="btn">${qi < quiz.length - 1 ? '다음 문제' : '결과 보기'}</button></div>`;
+    pop(out); out.querySelector('button').onclick = () => { qi++; drawQuiz(); };
+  });
+}
+drawQuiz();
+
+/* 7. 오늘 */
+const KEY = 'review-isa62-20261226';
+let st = {name: '', memo: ''};
+try { st = {...st, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; } };
+const setName = n => {
+  $$('#pick button').forEach(b => b.setAttribute('aria-pressed', b.textContent === n));
+  const m = $('#mine'); m.classList.add('set'); m.innerHTML = `<span>오늘 나의 이름</span><strong>${n}</strong>`; done('today');
+};
+const all = ['헵시바', '쁄라', '거룩한 백성', '여호와께서 구속하신 자', '찾은 바 된 자', '버림받지 아니한 성읍'];
+all.forEach(n => {
+  const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => { st.name = n; save(); setName(n); const t = $('#myTag'); t.classList.remove('swing'); void t.offsetWidth; t.classList.add('swing'); };
+  $('#pick').append(b);
+});
+if (all.includes(st.name)) setName(st.name);
+$('#memo').value = st.memo;
+$('#memo').oninput = e => { st.memo = e.target.value; $('#saved').textContent = save() ? '저장했습니다. 이 기기의 브라우저에만 남습니다.' : '이 브라우저에서는 저장되지 않습니다. 복사해 두세요.'; };
+$('#copy').onclick = async () => {
+  const text = `이사야 62장 1–12절 · 찾은 바 된 성읍, 거룩한 이름\n오늘 나의 이름: ${st.name || '(아직 고르지 않음)'}\n\n${st.memo}`;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); }
+  $('#saved').textContent = ok ? '복사했습니다. 원하는 곳에 붙여 넣으세요.' : '복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.';
+};
+})();
+</script>
+</body>
+</html>
